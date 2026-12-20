@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#35251d">
+  <title>今日有咖啡 · 咖啡师模拟器</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="assets/manager.png">
+  <link rel="stylesheet" href="cafe/play.css">
+  <link rel="stylesheet" href="cafe/christmas.css">
+  <link rel="stylesheet" href="cafe/cabinet.css">
+  <link rel="stylesheet" href="cafe/keepsake-detail.css">
+  <script async blocking="render" src="page-transitions.js"></script>
+  <script defer src="cafe/pour.js"></script>
+  <script defer src="cafe/free-pour.js"></script>
+  <script defer src="cafe/pour-view.js"></script>
+  <script defer src="cafe/pour-desk.js"></script>
+  <script defer src="cafe/town.js"></script>
+  <script defer src="cafe/people.js"></script>
+  <script defer src="cafe/keepsakes.js"></script>
+  <script defer src="cafe/coffee.js"></script>
+  <script defer src="cafe/christmas.js"></script>
+  <script defer src="cafe/pixels.js"></script>
+  <script defer src="cafe/seating.js"></script>
+  <script defer src="cafe/music.js"></script>
+  <script defer src="cafe/sounds.js"></script>
+  <script defer src="cafe/chestnut.js"></script>
+  <script defer src="cafe/album.js"></script>
+  <script defer src="cafe/conversations.js"></script>
+  <script defer src="cafe/cabinet.js"></script>
+  <script defer src="cafe/play.js"></script>
+</head>
+<body>
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="portraits" viewBox="0 0 24 24">
+      <path fill="#513125" d="M3 2h18v2h2v16h-2v2H3v-2H1V4h2z"/>
+      <path fill="#a75b3c" d="M3 4h18v16H3z"/>
+      <path fill="#f8deaa" d="M6 5h14v14H6z"/>
+      <path fill="#5b3529" d="M10 8h1V7h5v1h1v5h-2v2h-4v-2h-1z"/>
+      <path fill="#f4bb85" d="M11 10h5v3h-1v1h-3v-1h-1z"/>
+      <path fill="#417667" d="M8 17h2v-2h7v2h2v2H8z"/>
+      <path fill="#f6b952" d="M1 7h4v2H1zm0 8h4v2H1z"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path fill="#482b21" d="M4 2h17v20H4v-1H2V4h2z"/>
+      <path fill="#ab5434" d="M4 4h15v12H4z"/><path fill="#f39d54" d="M6 4h2v12H6z"/>
+      <path fill="#ffedb9" d="M5 18h14v2H5zm7-12h4v2h1v3h-2v2h-4v-2h-1V8h2z"/>
+      <path fill="#459169" d="M14 17h3v6l-1-1h-1l-1 1z"/>
+    </symbol>
+    <symbol id="volume" viewBox="0 0 24 24">
+      <path d="M2 9h4V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H2zm13-1h2v2h2v4h-2v2h-2zm3-4h2v2h2v3h1v6h-1v3h-2v2h-2v-3h2V7h-2z"/>
+    </symbol>
+    <symbol id="mute" viewBox="0 0 24 24">
+      <path d="M2 9h4V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H2zm13-1h2v2h3V8h2v3h-2v2h2v3h-2v-2h-3v2h-2v-3h2v-2h-2z"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M2 2h8v3H5v5H2zm12 0h8v8h-3V5h-5zM2 14h3v5h5v3H2zm17 0h3v8h-8v-3h5z"/>
+    </symbol>
+    <symbol id="house" viewBox="0 0 24 24">
+      <path d="M10 2h4v2h3v2h2v2h2v2h2v3h-3v9h-6v-7h-4v7H4v-9H1v-3h2V8h2V6h2V4h3z"/>
+    </symbol>
+    <symbol id="paw" viewBox="0 0 24 24">
+      <path d="M6 2h4v6H6zm8 0h4v6h-4zM1 8h4v5H1zm18 0h4v5h-4zM9 10h6v2h2v2h2v2h1v4h-2v1h-4v-1h-4v1H6v-1H4v-4h1v-2h2v-2h2z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 28 24">
+      <path fill="#8b3525" d="M4 2h8v3h4V2h8v3h3v8h-3v3h-3v3h-4v3h-6v-3H7v-3H4v-3H1V5h3z"/>
+      <path fill="#ed6950" d="M5 4h6v3h6V4h6v3h2v5h-3v3h-3v2h-3v3h-4v-3H9v-2H6v-3H3V7h2z"/>
+      <path fill="#ffd99b" d="M6 6h4v2H8v2H6z"/>
+    </symbol>
+    <symbol id="coffee" viewBox="0 0 28 24">
+      <path fill="#aa653f" d="M6 1h2v4H6zm6-1h2v4h-2zm6 1h2v4h-2z"/>
+      <path fill="#472824" d="M2 7h24v2h2v6h-2v2h-5v2h-2v2H6v-2H4v-2H2zM0 21h26v2H0z"/>
+      <path fill="#fff9df" d="M4 9h15v8h-2v2H8v-2H6v-2H4zm17 1h4v4h-4z"/>
+      <path fill="#dd9b53" d="M5 10h13v2H5z"/><path fill="#d9b58a" d="M16 13h3v3h-3z"/>
+    </symbol>
+  </svg>
+
+  <img id="cup-art" hidden src="assets/cafe-vessels.png" alt="">
+  <img id="cream-art" hidden src="assets/cafe-cream.png" alt="" fetchpriority="low">
+  <div id="sprites" hidden>
+    <img data-pose="manager" src="assets/manager.png" alt="">
+    <img data-pose="santa" src="assets/christmas-manager.png" alt="" fetchpriority="low">
+    <img data-pose="fir" src="assets/christmas-grove.png" alt="" fetchpriority="low">
+    <img data-pose="baubles" src="assets/christmas-ornaments.png" alt="" fetchpriority="low">
+    <img data-pose="winter" src="assets/christmas-wardrobe.png" alt="" fetchpriority="low">
+    <img data-pose="weave" src="assets/christmas-weave.png" alt="" fetchpriority="low">
+    <img data-pose="costumes" src="assets/manager-wardrobe.png" alt="">
+    <img data-pose="idle" src="assets/cafe-people.png" alt="">
+    <img data-pose="walk" src="assets/cafe-walk.png" alt="">
+    <img data-pose="carry" src="assets/cafe-carry.png" alt="" fetchpriority="low">
+    <img data-pose="seat" src="assets/cafe-seat.png" alt="">
+    <img data-pose="served" src="assets/cafe-served.png" alt="" fetchpriority="low">
+    <img data-pose="neighbors" src="assets/cafe-neighbors.png" alt="">
+    <img data-pose="town" src="assets/cafe-town.png" alt="">
+    <img data-pose="stride" src="assets/cafe-stride.png" alt="">
+    <img data-pose="bench" src="assets/cafe-bench.png" alt="">
+    <img data-pose="sip" src="assets/cafe-sip.png" alt="">
+    <img data-pose="yue" src="assets/cafe-yue-poses.png" alt="">
+  </div>
+  <main id="game">
+    <div id="room">
+      <div id="scene">
+        <img id="backdrop" class="backdrop" alt="" draggable="false">
+        <button id="shop-tree" aria-label="布置圣诞树" title="布置圣诞树" hidden>
+          <canvas width="240" height="300"></canvas>
+        </button>
+        <button id="sign" class="sign" title="切换营业状态">OPEN</button>
+        <button id="machine" aria-label="走到咖啡机前"><span class="bubble">去吧台</span></button>
+        <button id="bakery" aria-label="烘焙柜" aria-haspopup="dialog">
+          <span class="label"><i class="pastry" aria-hidden="true"></i><span>烘焙柜</span></span>
+        </button>
+        <button id="cat" aria-label="和店长聊聊" title="点我聊天 · 打开图鉴给我换装">
+          <i class="cat-art"></i><canvas id="cat-idle" width="160" height="128" aria-hidden="true" hidden></canvas>
+        </button>
+        <button id="diner-back" class="diner" hidden><canvas width="204" height="320" aria-hidden="true"></canvas></button>
+        <img id="seat-front-back" class="backdrop furniture" alt="" draggable="false" hidden>
+        <i id="table-plate-back" class="pastry plate" aria-hidden="true" hidden></i>
+        <div id="traveler" aria-hidden="true" hidden>
+          <canvas data-actor width="204" height="320"></canvas>
+          <span id="goodbye" hidden></span>
+        </div>
+        <img id="aisle-front" class="backdrop furniture" alt="" draggable="false" hidden>
+        <button id="diner" class="diner" hidden><canvas width="204" height="320" aria-hidden="true"></canvas></button>
+        <button id="diner-near" class="diner" hidden><canvas width="204" height="320" aria-hidden="true"></canvas></button>
+        <img id="seat-front-near" class="backdrop furniture" alt="" draggable="false" hidden>
+        <i id="table-plate-near" class="pastry plate" aria-hidden="true" hidden></i>
+        <button id="visitor">
+          <canvas data-actor width="204" height="320" aria-hidden="true"></canvas>
+          <span class="bubble" id="wish"><svg viewBox="0 0 28 24"><use href="#coffee"/></svg><i class="pastry" aria-hidden="true" hidden></i></span>
+        </button>
+        <div id="player"><canvas data-actor width="204" height="320" aria-label="系着绿围裙的咖啡师"></canvas></div>
+        <img id="seat-front" class="backdrop" alt="" draggable="false" hidden>
+        <i id="table-plate" class="pastry plate" aria-hidden="true" hidden></i>
+      </div>
+    </div>
+    <header>
+      <div class="plaque" id="title">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><use href="#coffee"/></svg>
+        <h1>今日有咖啡</h1>
+      </div>
+      <button id="back" class="plaque" aria-label="回店里" hidden>◀<span>回店里</span></button>
+      <nav aria-label="游戏选项">
+        <button id="christmas" class="plaque" title="圣诞模式 · 布置圣诞树" aria-label="圣诞模式" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 26" aria-hidden="true">
+            <path fill="#744721" d="M10 21h4v5h-4z"/>
+            <path fill="#235538" d="M11 3h2v2h2v3h2v2h2v2h-3v2h3v2h2v2h-3v2h4v3H2v-3h4v-2H3v-2h2v-2h3v-2H5v-2h2V8h2V5h2z"/>
+            <path fill="#da4934" d="M10 8h3v3h-3zm4 6h3v3h-3zM7 18h3v3H7z"/>
+            <path fill="#eea32b" d="M11 0h2v2h3v2h-2v2h-4V4H8V2h3zM8 13h2v2H8zm7 6h3v2h-3z"/>
+          </svg><span>圣诞</span>
+        </button>
+        <button id="decor" class="plaque" title="切换店内装修" aria-label="装修" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 0h2v6h4v2h2v4h2v2h2v4H1v-4h2v-2h2V8h2V6h4z"/>
+            <path fill="#b95940" d="M7 10h2V8h6v2h2v3h2v2H5v-2h2z"/>
+            <path fill="#da8833" d="M9 18h6v3h-2v2h-2v-2H9z"/>
+          </svg><span>装修</span>
+        </button>
+        <button id="album" class="plaque" title="人物图鉴 · 栗子换装" aria-label="人物图鉴" aria-haspopup="dialog"><svg><use href="#portraits"/></svg><span>图鉴</span></button>
+        <button id="cabinet" class="plaque" title="纪念品柜" aria-label="纪念品柜" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#874a29" d="M1 2h22v3h-1v17h-3v-2H5v2H2V5H1z"/>
+            <path fill="#46261c" d="M4 5h16v6H4zm0 8h16v5H4z"/>
+            <path fill="#e5a058" d="M1 11h22v2H1zM1 18h22v2H1zM6 6h4v5H6z"/>
+            <path fill="#f7d490" d="M14 6h3v2h1v3h-5V8h1zM7 7h2v2H7zM6 14h5v4H6z"/>
+            <path fill="#84aca0" d="M13 15h6v3h-6z"/><path fill="#b95138" d="M8 13h1v5H8z"/>
+          </svg><span>纪念品柜</span>
+        </button>
+        <button id="journal" class="plaque" aria-label="配方手账" title="配方手账"><svg><use href="#book"/></svg><span>手账</span></button>
+        <button id="sound" class="plaque" aria-label="音乐与声音" title="音乐与声音" aria-haspopup="dialog"><svg><use href="#mute"/></svg></button>
+        <button id="fullscreen" class="plaque" aria-label="切换全屏" title="切换全屏"><svg><use href="#expand"/></svg></button>
+        <a href="index.html" class="plaque" aria-label="返回一杯咖啡首页" title="返回首页"><svg><use href="#house"/></svg></a>
+      </nav>
+    </header>
+
+    <section id="work" aria-label="制作特写" hidden>
+      <div class="label" id="ticket"></div>
+      <div class="work-area">
+        <div id="cup-shelf" role="group" aria-label="选择咖啡杯" hidden></div>
+        <div id="drink-menu" role="group" aria-label="选择饮品" hidden></div>
+        <canvas id="board" width="360" height="220" aria-label="制作咖啡"></canvas>
+        <section id="latte-station" aria-label="自由倒奶拉花" hidden>
+          <canvas id="latte-bar" width="420" height="294" tabindex="0" aria-label="拉花杯面，按住左键注奶，配合 Shift 贴面"></canvas>
+          <aside id="pour-controls" class="label">
+            <div class="readout">注奶量 <span><b id="latte-amount">0</b> / <b id="latte-capacity">160</b> mL</span></div>
+            <div class="track"><i id="latte-level"></i><i id="latte-art-mark"></i></div>
+            <span id="latte-cup-status"></span>
+            <div id="latte-mouse-guide">
+              <div id="latte-left">左键　高位注奶</div>
+              <div id="latte-left-shift">左键 + Shift　贴面</div>
+            </div>
+            <div id="latte-touch-guide" hidden>
+              <button class="btn quiet" id="latte-high">高位注奶</button>
+              <button class="btn quiet" id="latte-low">贴面拉花</button>
+            </div>
+            <p id="latte-gesture"></p>
+            <div class="example-title">栗子示范 · <a class="pour-link" href="free-pour.html#watch">看完整拉花示范</a></div>
+            <div id="latte-patterns" role="group" aria-label="栗子示范">
+              <button class="btn quiet" id="tulip-demo" data-pattern="tulip" aria-pressed="true">展翼郁金香</button>
+              <button class="btn quiet" id="heart-demo" data-pattern="heart" aria-pressed="false">爱心</button>
+              <button class="btn quiet" id="leaf-demo" data-pattern="rosetta" aria-pressed="false">叶形</button>
+            </div>
+          </aside>
+          <aside id="pour-view" class="label">
+            <div class="readout"><strong>侧面观察</strong><span id="latte-state"></span></div>
+            <canvas id="latte-profile" width="206" height="104" aria-label="奶缸与杯子侧面"></canvas>
+            <div class="readout">壶嘴距离 <span><b id="latte-gap"></b> mm</span></div>
+            <div class="readout">流量 <span><b id="latte-flow"></b> mL/s</span></div>
+            <div class="readout">余量 <span><b id="latte-stock"></b> mL</span></div>
+            <div id="latte-tulip-steps" hidden>
+              <strong class="example-title" id="latte-lesson-title"></strong>
+              <div id="hand-steps" aria-label="展翼郁金香步骤">
+                <button class="step-link" id="latte-stage-0">1　高位融合</button>
+                <button class="step-link" id="latte-stage-1">2　左右展翼</button>
+                <button class="step-link" id="latte-stage-2">3　叠推花瓣</button>
+                <button class="step-link" id="latte-stage-3">4　点出花苞</button>
+                <button class="step-link" id="latte-stage-4">5　穿心收尾</button>
+              </div>
+            </div>
+          </aside>
+        </section>
+        <aside id="report" class="label" hidden aria-label="栗子的评分明细">
+          <div class="readout"><strong>栗子的评单</strong><span id="grade"></span></div>
+          <small>每项满分 25</small>
+          <div id="marks"></div>
+          <p id="advice"></p>
+        </aside>
+      </div>
+      <div class="tools">
+        <div id="gauge" class="label" hidden>
+          <div class="track"><i id="fill"></i><i id="target"></i></div>
+          <strong id="amount"></strong>
+        </div>
+        <div id="latte-tools" hidden>
+          <button class="btn quiet" id="latte-lesson"></button>
+          <button class="btn quiet" id="latte-play"></button>
+          <input id="latte-timeline" type="range" min="0" max="630" step="1" value="0" aria-label="示范进度">
+          <button class="btn quiet" id="latte-speed" aria-pressed="false">1×</button>
+          <button class="btn quiet" id="latte-reset">重来</button>
+        </div>
+        <div id="choices"></div>
+      </div>
+    </section>
+
+    <section id="talk" class="plaque" aria-label="店内对话">
+      <button class="portrait" id="portrait" aria-haspopup="dialog" aria-label="查看店长图鉴">
+        <i id="face" class="cat-art"></i>
+        <canvas id="guest-face" width="180" height="180" hidden></canvas>
+      </button>
+      <div class="speech" aria-live="polite" aria-atomic="true">
+        <div class="kicker">
+          <strong id="speaker"><svg><use href="#paw"/></svg><span></span></strong>
+          <span id="stage"></span>
+          <span id="chat-cue" hidden></span>
+          <button id="inspect-chat" type="button" aria-haspopup="dialog" hidden></button>
+          <button id="chat" type="button" aria-controls="sentence" hidden>聊两句</button>
+          <button id="ask-story" type="button" aria-controls="sentence" hidden></button>
+        </div>
+        <p id="sentence"></p>
+        <div id="responses" role="group" aria-label="选择怎么回答" hidden></div>
+      </div>
+      <div id="actions"></div>
+    </section>
+    <div id="alerts">
+      <div id="gift" role="status" hidden><i></i><div><strong></strong><p></p></div></div>
+      <div id="note" role="status" class="label" hidden></div>
+    </div>
+  </main>
+  <dialog id="cabinet-panel" class="plaque" aria-labelledby="cabinet-heading">
+    <div class="heading">
+      <h2 id="cabinet-heading">纪念品柜</h2>
+      <span id="cabinet-count"></span>
+      <button class="square" aria-label="关上纪念品柜" data-close>×</button>
+    </div>
+    <div class="cabinet-layout">
+      <div id="shelves" role="group" aria-label="四层木架"></div>
+      <section id="memory" aria-live="polite">
+        <div class="memory-head">
+          <canvas id="memory-face" width="180" height="180" aria-hidden="true"></canvas>
+          <div><strong id="memory-owner"></strong><p id="memory-role"></p></div>
+          <span id="memory-no"></span>
+        </div>
+        <div class="memory-object">
+          <button id="memory-icon" class="inspect-object" aria-haspopup="dialog" disabled></button>
+          <div><h3 id="memory-name"></h3><p id="memory-desc"></p></div>
+        </div>
+        <p id="memory-help">送对饮品后，点「聊两句」或问问客人的近况。客人有时会提起一件东西，回应后会记下 1/2。下次见面再聊，完成第二段对话就能收下纪念品。</p>
+        <div id="memory-pages">
+          <div class="memory-head">
+            <strong id="page-title"></strong>
+            <button class="square" id="page-prev" aria-label="上一段对话">‹</button>
+            <button class="square" id="page-next" aria-label="下一段对话">›</button>
+          </div>
+          <div id="memory-lines"></div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="showcase" class="plaque" aria-labelledby="show-title" aria-describedby="show-caption">
+    <div class="heading">
+      <span id="show-owner"></span><span id="show-position"></span>
+      <button class="square" aria-label="合上" data-close>×</button>
+    </div>
+    <figure aria-live="polite" aria-atomic="true">
+      <div id="show-art"></div>
+      <figcaption>
+        <h2 id="show-title"></h2>
+        <p id="show-caption"></p>
+      </figcaption>
+    </figure>
+    <div class="show-controls">
+      <button id="show-prev" class="btn quiet">上一张</button>
+      <button id="show-next" class="btn quiet">下一张</button>
+      <button id="show-return" class="btn primary" data-close>接着聊</button>
+    </div>
+  </dialog>
+  <dialog id="keepsake-detail" aria-labelledby="keepsake-title">
+    <form method="dialog"><button aria-label="关闭大图">×</button></form>
+    <div id="keepsake-art"></div>
+    <h2 id="keepsake-title"></h2><p id="keepsake-caption"></p>
+  </dialog>
+  <dialog id="album-panel" class="plaque" aria-labelledby="album-title">
+    <div class="heading">
+      <h2 id="album-title"><svg aria-hidden="true"><use href="#portraits"/></svg>人物图鉴</h2>
+      <div id="progress"></div>
+      <button class="square" aria-label="合上图鉴" data-close>×</button>
+    </div>
+    <div class="album-spread">
+      <div id="roster" role="group" aria-label="选择人物"></div>
+      <article class="profile" aria-labelledby="profile-name" aria-live="polite" aria-atomic="true">
+        <div class="photo">
+          <img alt="" id="profile-room">
+          <canvas data-actor id="figure" width="204" height="320" aria-hidden="true"></canvas>
+          <i id="figure-cat" class="cat-art" hidden></i>
+        </div>
+        <div class="intro">
+          <span id="profile-number"></span>
+          <span id="profile-new" hidden>新客人</span>
+          <h3 id="profile-name"></h3>
+          <strong id="profile-role"></strong>
+          <p id="profile-bio"></p>
+          <p id="profile-history"></p>
+        </div>
+        <div id="costumes" role="group" aria-label="栗子的衣橱" hidden></div>
+        <div id="letter">
+          <button id="next-line" type="button" hidden>换一句</button>
+          <button id="last-reply" type="button" hidden>上次的对话</button>
+          <strong id="letter-title"></strong>
+          <p id="letter-body"></p>
+        </div>
+      </article>
+    </div>
+  </dialog>
+  <dialog id="bakery-panel" class="plaque" aria-labelledby="bakery-title">
+    <div class="heading"><h2 id="bakery-title">吧台烘焙柜</h2><button class="square" aria-label="关闭烘焙柜" data-close>×</button></div>
+    <p id="bakery-help"></p>
+    <div id="bakes" role="group" aria-label="选择一份点心"></div>
+    <div class="heading">
+      <span id="bakery-total"></span>
+      <button class="btn quiet" id="unplate">取下点心</button>
+    </div>
+  </dialog>
+  <dialog id="sound-panel" class="plaque" aria-labelledby="sound-title">
+    <div class="heading">
+      <h2 id="sound-title">店里的唱片</h2>
+      <button class="square" aria-label="关闭选曲" data-close>×</button>
+    </div>
+    <div id="tracks" role="group" aria-label="选择并播放背景音乐"></div>
+    <div class="music-level">
+      <label for="music-volume">音乐音量</label>
+      <input id="music-volume" type="range" min="0" max="100" value="65">
+      <output id="volume-label" for="music-volume">65%</output>
+    </div>
+    <div class="heading">
+      <span id="now-playing" role="status">点一张唱片试听</span>
+      <button class="btn" id="sound-toggle">开启声音</button>
+    </div>
+  </dialog>
+  <dialog id="christmas-panel" class="plaque" aria-labelledby="winter-heading">
+    <div class="heading">
+      <h2 id="winter-heading">圣诞小铺</h2>
+      <button id="winter-switch" role="switch" aria-checked="false">开启圣诞模式</button>
+      <button class="square" aria-label="关闭圣诞小铺" data-close>×</button>
+    </div>
+    <div class="winter-layout">
+      <div class="tree-stage">
+        <canvas id="tree-editor" width="480" height="600" tabindex="0" aria-label="选择挂件后点树枝布置。翻页键切换挂件，方向键移动，回车挂上，删除键收回。"></canvas>
+      </div>
+      <div class="gift-box">
+        <div id="tree-styles" role="group" aria-label="选择树型，保留挂件"></div>
+        <h3>我的挂件 <small id="ornament-total"></small></h3>
+        <div id="ornaments"></div>
+        <div id="tree-hint" role="status"></div>
+        <div class="winter-tools">
+          <button class="btn quiet" id="unstick">收回挂件</button>
+          <button class="btn" id="tree-done" data-close>完成</button>
+        </div>
+        <div class="winter-specials">
+          <p>圣诞模式下，客人会换上节日装扮。每次送对饮品，都有 25% 的机会收到一件挂件。</p>
+          <div><canvas id="matcha-icon" width="80" height="64"></canvas>抹茶拿铁
+          <canvas id="strawberry-icon" width="80" height="64"></canvas>草莓拿铁</div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="decor-panel" class="plaque" aria-labelledby="decor-title">
+    <div class="heading"><h2 id="decor-title">店内装修</h2><button class="square" aria-label="关闭装修" data-close>×</button></div>
+    <div class="rooms">
+      <button data-style="oat"><img src="assets/cafe-oat.png" alt="" fetchpriority="low"><span>浅木陶室</span></button>
+      <button data-style="rain"><img src="assets/cafe-rain.png" alt="" fetchpriority="low"><span>雨巷书店</span></button>
+      <button data-style="jazz"><img src="assets/cafe-jazz.png" alt="" fetchpriority="low"><span>暮色黑胶</span></button>
+    </div>
+    <button id="open-wardrobe" aria-haspopup="dialog">
+      <i class="cat-art"></i>栗子的衣橱<span id="outfit-name"></span> ▶
+    </button>
+  </dialog>
+  <dialog id="book-panel" class="plaque" aria-labelledby="book-title">
+    <div class="heading"><h2 id="book-title">配方手账</h2><button class="square" aria-label="合上手账" data-close>×</button></div>
+    <div id="entries"></div>
+    <button class="btn" id="lesson">重温第一杯教学</button>
+    <a class="pour-link" href="free-pour.html#watch">看拉花示范</a>
+  </dialog>
+  <dialog id="save-panel" class="plaque" aria-labelledby="save-title">
+    <div class="heading"><h2 id="save-title">收藏这一杯</h2><button class="square" aria-label="取消" data-close>×</button></div>
+    <form id="save-form">
+      <div id="preview" role="img" aria-label="这杯咖啡的杯面"></div>
+      <label for="recipe-name">给它取个名字</label>
+      <input id="recipe-name" required maxlength="20" autocomplete="off">
+      <p id="detail"></p>
+      <button class="btn">写进手账</button>
+    </form>
+  </dialog>
+</body>
+</html>

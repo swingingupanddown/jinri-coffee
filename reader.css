@@ -1,0 +1,141 @@
+/* Native document scrolling keeps the article, game and reference notes together. */
+:root {
+  --masthead: 76px;
+  scroll-padding-block-start: var(--masthead);
+  scrollbar-width: thin;
+  scrollbar-color: #b7a78e var(--paper);
+}
+body { background: var(--paper); }
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 12;
+  background: #f8f5eef5;
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--line);
+}
+.skip-link { z-index: 15; }
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: var(--masthead);
+}
+.brand { justify-self: start; }
+.site-nav { gap: clamp(22px, 3.3vw, 52px); }
+.site-nav a {
+  min-height: 48px;
+  font-size: clamp(16px, 1.34vw, 18px);
+  letter-spacing: .035em;
+}
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 1px;
+  height: 1.5px;
+  background: var(--accent-dark);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.site-nav [aria-current] { color: var(--accent-dark); font-weight: 700; }
+.site-nav [aria-current]::after, .site-nav a:focus-visible::after { transform: scaleX(1); }
+.chapter-context { justify-self: end; }
+.chapter-context a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .65em;
+  color: var(--green);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 16px;
+}
+.chapter-context .photo-arrow { font-size: .78em; }
+.source-link:not([hidden]) + .cafe-link { display: none; }
+.source-link::before { content: "←"; font-family: var(--figures); }
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #8e5a34;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent-dark);
+  margin-bottom: clamp(12px, 2vw, 24px);
+}
+.chapter-label span { font: 500 13px/1 var(--figures); font-variant-numeric: tabular-nums; }
+.chapter-label em { display: inline-flex; gap: 12px; align-items: center; font: italic 20px/1.2 Georgia, serif; }
+.chapter-label em::before { content: ""; width: 38px; height: 1px; background: #bfa58d; }
+.article { --space: clamp(42px, 5.2vw, 76px); padding-block: var(--space); }
+.article > * { margin-block: 0; }
+.article > * + * { margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--line); }
+.article-header { margin: 0; padding: 0; border: 0; }
+.article-lede p { font-size: clamp(17px, 1.42vw, 19px); line-height: 1.8; }
+.article-lede .card-links { margin-block-start: 24px; }
+.brew-links .button { background: var(--green); color: var(--paper); gap: 12px; }
+.brew-links .button:hover { background: #465c46; }
+.article > [data-section] { scroll-margin-block-start: 0; }
+.article > :first-child { scroll-margin-block-start: var(--space); }
+.note[role="tabpanel"] { scroll-margin-block-start: 96px; }
+.article [tabindex="-1"]:focus { outline: none; }
+.brew-recipe { inset-block-start: calc(var(--masthead) + 24px); }
+.brew-method { padding-block-start: 0; }
+.drink-guide { container-type: inline-size; }
+.site-footer .footer-inner { min-height: 98px; font-size: 16px; }
+.site-footer .footer-inner a:first-child { font: inherit; }
+.site-footer .footer-inner a:last-child { color: var(--green); font-weight: bold; }
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:not([aria-current]):hover::after { transform: scaleX(.45); }
+  .chapter-context a:hover { color: var(--accent-dark); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .site-nav a::after { transition: transform 230ms cubic-bezier(.23, 1, .32, 1); }
+  .site-nav a, .chapter-context a, .brew-links .button { transition: transform 170ms ease-out, color 170ms, background-color 170ms; }
+  .site-nav a:active, .chapter-context a:active, .brew-links .button:active { transform: scale(.965); }
+}
+@media (max-width: 960px) {
+  :root { --masthead: 66px; }
+  .header-inner { grid-template-columns: auto 1fr auto; }
+  .site-nav { justify-content: center; gap: 20px; }
+  .brand { gap: 8px; }
+  .brand strong { font-size: 20px; }
+  .article-lede .card-links { gap: 0 12px; margin-top: 16px; }
+  .article-lede .card-links a { gap: 4px; font-size: 15px; }
+  .brew-links .button { padding-inline: 10px; }
+}
+@media (max-width: 680px) {
+  :root { --masthead: 98px; }
+  .header-inner { grid-template: 50px 46px / 1fr auto; align-items: center; padding: 0; gap: 0; }
+  .brand-mark { width: 26px; height: 26px; flex-basis: 26px; }
+  .brand { min-height: 44px; }
+  .chapter-context a { font-size: 15px; }
+  .site-nav { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; gap: 8px; }
+  .site-nav a { min-height: 46px; }
+  .article { --space: 34px; }
+  .article-header { gap: 20px; }
+  .article-lede { padding: 0; }
+  .article-lede p { line-height: 1.68; font-size: 16px; }
+  .article-lede h1 { font-size: clamp(32px, 9.3vw, 48px); }
+  .chapter-label em { font-size: 17px; }
+  .article-header img { aspect-ratio: 1.5; }
+  .site-footer .footer-inner { min-height: 78px; font-size: 14px; gap: 6px; }
+}
+@media (max-width: 380px) {
+  .site-nav a { font-size: 15px; }
+  .article-lede .card-links { gap: 0 8px; }
+  .article-lede .card-links a { font-size: 14px; }
+}
+@media (max-height: 500px) {
+  .site-header { position: relative; }
+  :root { --masthead: 0px; }
+  .header-inner { min-height: 56px; }
+}
+@media (forced-colors: active) {
+  .site-nav [aria-current] { text-decoration: underline; }
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="观看意式浓缩的布粉、压粉和萃取，结合粉液比、出液时间和口感调整研磨与浓淡。">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>意式浓缩配方与步骤 · 一杯咖啡</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/coffee-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demonstration.css">
+  <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="reader.css">
+  <script async blocking="render" src="page-transitions.js"></script>
+  <script defer src="coffee-art.js"></script>
+  <script defer src="demonstration.js"></script>
+  <script defer src="brew-scene.js"></script>
+  <script defer blocking="render" src="notes.js"></script>
+  <script defer blocking="render" src="reader.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="一杯咖啡首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <strong>一杯咖啡</strong>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="beans.html">咖啡豆</a>
+        <a href="pour-over.html">手冲</a>
+        <a href="espresso.html" aria-current="page">意式浓缩</a>
+        <a href="drinks.html">饮品图鉴</a>
+      </nav>
+      <div class="chapter-context">
+        <a class="source-link" data-source hidden></a>
+        <a class="cafe-link" href="simulator.html">咖啡模拟器 <span class="photo-arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <span class="reading-progress" data-progress aria-hidden="true"></span>
+  </header>
+  <main id="main" class="brew-notes espresso-notes" tabindex="-1">
+    <div class="container article" data-chapter>
+      <section id="brew-overview" aria-labelledby="brew-title" tabindex="-1" data-section>
+        <header class="article-header">
+          <div class="article-lede">
+            <div class="chapter-label"><span>03</span> <em lang="en">Espresso</em></div>
+            <h1 id="brew-title">意式浓缩咖啡</h1>
+            <p>水从咖啡粉中带出风味物质的过程叫萃取。意式机用压力让热水穿过细粉，得到少量浓郁的咖啡液。</p>
+            <p>手柄里的金属滤篮叫粉碗。将粉铺匀、压平，再称杯中的咖啡液。手冲称注水量，浓缩称出液量。</p>
+            <div class="card-links brew-links">
+              <a class="button" href="#recipe">查看配方 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#dial-in">萃取调整 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="demonstration" id="practice" data-demo="espresso" aria-label="意式浓缩从布粉到出液的制作演示">
+            <div class="film-window">
+              <img src="assets/espresso-pull.webp" alt="意式浓缩从布粉到出液的制作演示" width="1536" height="1024">
+              <canvas width="1440" height="860" aria-hidden="true"></canvas>
+              <span class="time-lapse">加速演示</span>
+            </div>
+            <figcaption hidden>
+              <div class="film-caption"><span data-cue></span><span data-reading></span></div>
+              <div class="transport">
+                <button type="button" data-play aria-label="暂停演示"></button>
+                <input type="range" aria-label="演示进度" min="0" max="100" value="0" step="1">
+                <button type="button" data-replay aria-label="重新播放" title="重新播放">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        </header>
+      </section>
+      <div class="brew-workbench" data-recipe tabindex="-1" role="group" aria-labelledby="recipe-title steps-title">
+        <section class="brew-recipe" id="recipe" aria-labelledby="recipe-title" tabindex="-1" data-section>
+          <div class="recipe-heading">
+            <h2 id="recipe-title">双份浓缩配方</h2>
+            <p class="recipe-note">粉液比 1∶2，表示每 1&nbsp;g 咖啡粉萃取出约 2&nbsp;g 咖啡液。出液量指杯中咖啡液的重量。</p>
+          </div>
+          <div class="recipe-results">
+            <dl class="recipe-stats">
+              <div><dt>咖啡粉</dt><dd id="dose-amount">18 <small>g</small></dd></div>
+              <div class="recipe-target"><dt>杯中咖啡液</dt><dd id="espresso-yield">36 <small>g</small></dd></div>
+              <div><dt>萃取时间</dt><dd>25–35 <small>秒</small></dd></div>
+            </dl>
+            <p class="recipe-note">粉量以粉碗容量为准。使用 16&nbsp;g 咖啡粉时，按同一比例，出液目标是 32&nbsp;g。</p>
+            <p class="recipe-note">比较流速时，保持粉量和出液量一致，只调整研磨粗细。</p>
+            <div class="recipe-links">
+              <a class="recipe-source" href="https://www.lamarzocco.com/uk/en/using-espresso-brew-ratios/">粉液比参考</a>
+              <a href="#method">查看步骤 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </section>
+        <section class="brew-method" id="method" aria-labelledby="steps-title" tabindex="-1" data-section>
+          <h2 id="steps-title">萃取步骤</h2>
+          <ol class="steps">
+            <li><h3>预热与研磨</h3><p>按机器说明预热，擦干粉碗。称取 <strong>18 g</strong> 咖啡豆，用意式细度研磨。</p></li>
+            <li><h3>布粉与压粉</h3><p>均匀铺粉，保持压粉器水平，向下压实。清理粉碗边缘，锁紧手柄。</p></li>
+            <li><h3>称重与计时</h3><p>将杯子放上秤并归零。启动萃取时开始计时，接近 <strong>36 g</strong> 时停止，记录用时。</p></li>
+            <li><h3>调整研磨</h3><p>出液过快且偏酸，可磨细一些。出液过慢且苦涩，可磨粗一些。</p></li>
+          </ol>
+          <aside class="next-panel" aria-label="继续阅读">
+            <h2>浓缩咖啡的搭配</h2>
+            <div class="card-links">
+              <a class="text-link" href="drinks.html?from=espresso-steps#latte">拿铁拉花 <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="drinks.html?from=espresso-steps#cappuccino">卡布奇诺 <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="drinks.html?from=espresso-steps#americano">美式 <span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+        </section>
+      </div>
+      <section class="notes" id="dial-in" aria-labelledby="dial-in-title" tabindex="-1" data-section>
+        <h2 id="dial-in-title">浓缩萃取调整</h2>
+        <nav class="note-tabs" aria-labelledby="dial-in-title">
+          <a href="#fast-shot" id="fast-shot-tab">流速快</a>
+          <a href="#slow-shot" id="slow-shot-tab">流速慢</a>
+          <a href="#uneven-shot" id="uneven-shot-tab">不均匀</a>
+          <a href="#espresso-ratio" id="espresso-ratio-tab">浓淡</a>
+        </nav>
+        <article class="note" id="fast-shot" aria-labelledby="fast-shot-tab">
+          <a class="note-link" href="#practice">
+            <figure>
+              <span class="note-photo" style="--col: 0; --row: 2" role="img" aria-label="从粉碗流出的浓缩咖啡"></span>
+              <figcaption><span lang="en">Fast shot</span>示例 · 18 秒得到 36 g 咖啡液<small>观看萃取 <span class="photo-arrow" aria-hidden="true"></span></small></figcaption>
+            </figure>
+          </a>
+          <div class="note-copy">
+            <h3>出液过快，入口偏酸</h3>
+            <p>用 18 g 咖啡粉，原本打算在 25–35 秒内得到 36 g 咖啡液。如果 18 秒就达到目标，先尝一口，再决定是否调整。</p>
+            <dl>
+              <div><dt>观察</dt><dd>若酸味尖锐、口感单薄，可能是水过快穿过粉层，带出的风味物质偏少。</dd></div>
+              <div><dt>调整</dt><dd>固定粉量和出液量，把研磨调细一小格。粉磨得更细，水流阻力通常会增加。</dd></div>
+              <div><dt>复测</dt><dd>下一杯仍在 36 g 时停机，记录用时。若酸味更柔和、甜感更清晰，可保留设置。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://www.lavazzausa.com/en/recipes-and-coffee-hacks/how-to-make-espresso-italian-way">研磨与流速 <span aria-hidden="true">↗</span></a>
+              <a href="https://www.lamarzocco.com/uk/en/using-espresso-brew-ratios/">粉液比参考 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="slow-shot" aria-labelledby="slow-shot-tab">
+          <a class="note-link" href="#recipe">
+            <figure>
+              <span class="note-photo" style="--col: 1; --row: 2" role="img" aria-label="从出液口缓慢滴落的咖啡"></span>
+              <figcaption><span lang="en">Slow shot</span>示例 · 42 秒得到 36 g 咖啡液<small>查看浓缩配方 <span class="photo-arrow" aria-hidden="true"></span></small></figcaption>
+            </figure>
+          </a>
+          <div class="note-copy">
+            <h3>出液过慢，余味苦涩</h3>
+            <p>以 18 g 粉、25–35 秒得到 36 g 咖啡液为例。如果 42 秒才达到目标，先尝一口，判断流速偏慢是否影响了味道。</p>
+            <dl>
+              <div><dt>观察</dt><dd>如果出液断断续续，入口苦、咽下后口腔发干，先确认粉量是否超出粉碗容量。</dd></div>
+              <div><dt>调整</dt><dd>粉量合适时，把研磨调粗一小格。保持布粉和压粉方式一致，便于比较。</dd></div>
+              <div><dt>复测</dt><dd>仍在 36 g 时停机。若这杯的涩感减轻、甜味更清晰，可保留这个设置。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://www.lavazzausa.com/en/recipes-and-coffee-hacks/how-to-make-espresso-italian-way">流速调整参考 <span aria-hidden="true">↗</span></a>
+              <a href="https://www.lamarzocco.com/uk/en/using-espresso-brew-ratios/">粉液比参考 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="uneven-shot" aria-labelledby="uneven-shot-tab">
+          <a class="note-link" href="#method">
+            <figure>
+              <span class="note-photo" style="--col: 2; --row: 2" role="img" aria-label="粉碗底部的咖啡液滴分布不均"></span>
+              <figcaption><span lang="en">Channeling</span>水流可能集中穿过粉层的局部<small>查看布粉步骤 <span class="photo-arrow" aria-hidden="true"></span></small></figcaption>
+            </figure>
+          </a>
+          <div class="note-copy">
+            <h3>同一杯里既酸又涩</h3>
+            <p>如果相同配方的出液时间忽长忽短，或一杯里同时出现尖酸和干涩，可以先排查粉层是否均匀。单凭味道无法确定原因。</p>
+            <dl>
+              <div><dt>原理</dt><dd>粉层松紧不一时，水更容易沿阻力小的路径流过。这种现象叫通道效应。</dd></div>
+              <div><dt>检查</dt><dd>检查粉碗是否干燥，咖啡粉是否结块或堆在一侧。压粉器倾斜也会让粉层厚薄不一。</dd></div>
+              <div><dt>复测</dt><dd>先打散结块、铺匀咖啡粉，再水平压实。研磨不变，比较两次相同出液量的用时和味道。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://www.baristahustle.com/lesson/b1-3-02-channelling/">通道效应说明 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="espresso-ratio" aria-labelledby="espresso-ratio-tab">
+          <figure class="note-related">
+            <span class="note-photo" style="--col: 3; --row: 2" role="img" aria-label="放在电子秤上的一杯浓缩"></span>
+            <figcaption>
+              <span lang="en">Brew ratio</span>
+              <span data-tip="继续萃取，水会穿过粉层，带出更多风味物质。萃取结束后再加水，主要改变杯中的浓度。">多萃一点和加水一样吗？</span>
+              <a class="note-jump" href="drinks.html?from=espresso-ratio#americano">观看美式制作 <span class="photo-arrow" aria-hidden="true"></span></a>
+            </figcaption>
+          </figure>
+          <div class="note-copy">
+            <h3>调整浓淡的两种方法</h3>
+            <p>浓度看溶解物占咖啡液的比例，萃取率看它占原来咖啡粉的比例。加水降低浓度，继续萃取还会改变萃取率。</p>
+            <dl>
+              <div><dt>加水</dt><dd>若酸甜平衡合适，只是入口太浓，可往 36 g 浓缩里加 10 g 热水再品尝。</dd></div>
+              <div><dt>延长萃取</dt><dd>用 18 g 粉收集 45 g 咖啡液，粉液比为 1∶2.5。更多水流过粉层，甜感和苦味也可能变化。</dd></div>
+              <div><dt>比较</dt><dd>固定粉量、研磨和布粉方式。对比原配方、加水和延长萃取三杯的浓度与余味。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://www.lamarzocco.com/uk/en/using-espresso-brew-ratios/">粉液比参考 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html">回目录</a>
+      <a href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
+      <a href="drinks.html">下一章　饮品图鉴 <span aria-hidden="true">→</span></a>
+    </div>
+  </footer>
+</body>
+</html>

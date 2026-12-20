@@ -1,0 +1,158 @@
+/* The bottom of the pot rests just in front of the diagonal counter base. */
+#shop-tree {
+  position:absolute; left:70%; bottom:23.5%; transform:translateX(-50%);
+  width:min(15.6%,25cqh);
+  filter:var(--actor-light);
+}
+@media(max-aspect-ratio:1/1) {
+  #shop-tree { width:20%; bottom:23%; }
+  [data-christmas] #bakery .label { left:auto; right:-1cqw; transform:none; padding:.4em; font-size:clamp(10px,3cqw,12px); }
+  [data-christmas] #bakery .pastry { display:none; }
+}
+@media(max-height:600px) and (orientation:landscape) {
+  #shop-tree { bottom:26%; width:22cqh; }
+}
+#note .gift-drop { display:inline-block; width:2em; vertical-align:middle; margin-right:.25em; image-rendering:auto; }
+@media(prefers-reduced-motion:no-preference) {
+  #note .gift-drop { animation:gift-drop .44s ease-out; }
+  @keyframes gift-drop {
+    from { transform:translateY(-1.2em) rotate(-20deg); opacity:0; }
+    65% { transform:translateY(.12em) rotate(6deg); }
+  }
+}
+#shop-tree canvas { width:100%; image-rendering:auto; }
+#shop-tree:hover, #shop-tree:focus-visible { filter:var(--actor-light) brightness(1.1); }
+[data-christmas] #christmas, #winter-switch[aria-checked="true"] {
+  background:#245644; color:#fff2cd; box-shadow:inset 0 0 0 2px #a6b47c,0 3px 0 #582a16;
+}
+[data-christmas] #christmas svg { filter:drop-shadow(0 0 1.5px #ffe0a2); }
+/* The head and coat meet at the same row as the animated cat in pixels.js.
+   Keep the wardrobe thumbnails independent of the active season. */
+[data-christmas] .cat-art:not(#costumes *) {
+  background: none !important;
+  image-rendering: auto;
+}
+[data-christmas] .cat-art:not(#costumes *)::before,
+[data-christmas] .cat-art:not(#costumes *)::after {
+  content: "";
+  display: block;
+  padding-top: calc(100% * 59 / 128);
+  background: url("../assets/manager.png") center top / 100% auto no-repeat;
+}
+[data-christmas] .cat-art:not(#costumes *)::after {
+  /* Overlap one sprite row so rotated album photos never show a seam. */
+  margin-top: calc(-100% / 128);
+  padding-top: calc(100% * 70 / 128);
+  background-image: url("../assets/christmas-manager.png");
+  background-position: center bottom;
+}
+#christmas-panel {
+  width:min(94vw,45rem); max-height:94dvh; padding:1.1rem 1.35rem 1.4rem;
+  background:linear-gradient(120deg,#fff1cf,#ffe2b6);
+}
+#christmas-panel .heading { justify-content:flex-start; gap:.6rem; margin-bottom:1rem; }
+#winter-heading { color:#7e3022; }
+#winter-switch {
+  margin-left:auto; padding:.42em .8em; border-radius:5px; background:#a5382a;
+  color:#fff7db; border:2px solid var(--ink); font-size:.9rem; font-weight:800;
+  box-shadow:inset 0 -3px #7a211a,0 2px #592615;
+}
+#winter-switch:focus-visible, #tree-editor:focus-visible { outline-color:#e7a02f; }
+.winter-layout { display:grid; grid-template-columns:1.14fr 1fr; align-items:stretch; gap:1.3rem; }
+.tree-stage {
+  position:relative; display:grid; place-items:center; min-height:0; overflow:hidden;
+  border:3px solid #58301f; box-shadow:inset 0 0 0 2px #cb8844,0 3px #b97a4a;
+  border-radius:7px;
+  background:
+    linear-gradient(transparent 88%, #5d3222 88% 89%, #ab6233 89% 91%, #82442b 91% 98%, #582b1b 98%),
+    radial-gradient(ellipse at 50% 62%, #548474, #233f3e 73%, #1b2e32);
+}
+.tree-stage::before {
+  content:""; position:absolute; inset:5px 5px 12%; opacity:.75;
+  background:radial-gradient(circle,#fffaca 1px, transparent 2px) 13px 0/57px 81px,
+    radial-gradient(circle,#fffcdb 1.5px, transparent 2px) 0 20px/87px 58px,
+    radial-gradient(circle,#eae4bb 1px, transparent 2px) 8px 17px/43px 45px;
+}
+#tree-editor {
+  position:relative; display:block; width:min(100%,56dvh); aspect-ratio:4/5; align-self:end; margin-bottom:4%;
+  height:auto; cursor:crosshair; image-rendering:auto; touch-action:none;
+}
+#tree-editor[aria-disabled=true] { cursor:default; }
+.gift-box { display:flex; flex-direction:column; gap:.72rem; justify-content:center; }
+#tree-styles { display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; }
+#tree-styles button {
+  background:#fff5da; border:2px solid #c38751; border-radius:.45rem;
+  color:#62311f; font-size:.78rem; font-weight:700; padding:.25rem 0;
+}
+#tree-styles canvas { width:3rem; margin:0 auto .12rem; image-rendering:auto; }
+#tree-styles [aria-pressed=true] { background:#355948; color:#fff4d8; border-color:#293c2b; box-shadow:inset 0 0 0 2px #dcb571; }
+.gift-box h3 { display:flex; align-items:center; justify-content:space-between; margin:0; font-size:1.1rem; }
+#ornament-total { color:#825035; font-weight:600; font-size:.8rem; }
+#ornaments { display:grid; grid-template-columns:repeat(4,1fr); gap:.45rem; }
+#ornaments button {
+  position:relative; background:#fff2d5; border:2px solid #a86538; border-radius:6px;
+  box-shadow:inset 0 -3px #ebc088; touch-action:none; cursor:grab;
+}
+#ornaments canvas { pointer-events:none; width:86%; margin:auto; image-rendering:auto; }
+#ornaments span {
+  position:absolute; right:-2px; bottom:-1px; padding:0 .24em;
+  border-radius:5px; font-size:.75rem; color:#fff5d7; background:#744126;
+}
+#ornaments [aria-pressed=true] { background:#ffd588; outline:2px solid #963921; }
+#ornaments button:disabled { filter:grayscale(.7); opacity:.58; cursor:default; }
+#tree-hint, .winter-specials p { font-size:.84rem; line-height:1.55; margin:0; }
+#tree-hint { min-height:3.1em; color:#75391e; }
+.winter-tools { display:flex; gap:.5rem; }
+.winter-tools .btn { flex:1; padding:.5em .2em; font-size:.88rem; }
+.winter-specials { border-top:2px dashed #cf965a; padding-top:.65rem; }
+.winter-specials div {
+  display:flex; align-items:center; justify-content:space-evenly;
+  color:#275340; font-size:.84rem; font-weight:bold; white-space:nowrap;
+}
+.winter-specials canvas { width:24%; }
+#drink-menu[data-count="9"] {
+  grid-template:repeat(3,minmax(0,1fr)) / repeat(6,minmax(0,1fr));
+  height:min(93cqh,75cqw,32rem);
+}
+#drink-menu[data-count="5"] { grid-template-columns:repeat(6,minmax(0,1fr)); }
+#drink-menu:is([data-count="5"],[data-count="8"],[data-count="9"]) .drink { grid-column:span 2; }
+#drink-menu[data-count="5"] .drink:nth-child(4) { grid-column:2 / span 2; }
+#drink-menu .holiday-drink { background-color:#72362a; border-color:#c89752; }
+#drink-menu .holiday-drink[aria-current] { border-color:#ffe59d; background-color:#99492d; }
+@container (aspect-ratio < 6/5) {
+  #drink-menu[data-count="5"] {
+    grid-template:repeat(3,minmax(0,1fr)) / repeat(4,minmax(0,1fr));
+  }
+  #drink-menu[data-count="5"] .drink:nth-child(4) { grid-column:span 2; }
+  #drink-menu[data-count="5"] .drink:last-child { grid-column:2 / span 2; }
+  #drink-menu[data-count="9"] { height:min(92cqh,124cqw,32rem); }
+  #drink-menu[data-count="9"] .drink { font-size:clamp(11px,3cqw,.95rem); }
+}
+@media(max-width:950px) { nav span {display:none;} }
+@media(max-width:560px) {
+  #christmas-panel { padding:.85rem; width:min(96vw,26rem); }
+  .winter-layout { grid-template-columns:1fr; gap:.8rem; }
+  #christmas-panel .heading { margin-bottom:.7rem; }
+  #winter-heading { font-size:1.07rem; }
+  #winter-switch { font-size:.82rem; padding:.5em; }
+  #tree-editor { width:min(82%,34dvh); }
+  .gift-box { gap:.48rem; }
+  #tree-styles button { display:flex; justify-content:center; align-items:center; gap:.15rem; }
+  #tree-styles canvas { width:1.85rem; margin:0; }
+  #ornaments { grid-template-columns:repeat(8,1fr); gap:.21rem; }
+  #ornaments button { min-height:40px; }
+  #ornaments canvas { width:100%; }
+  #tree-hint { min-height:1.6em; }
+  .winter-specials canvas { width:14%; }
+}
+@media(max-width:395px) {
+  #title h1 { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  #title svg { display:block; }
+  header .plaque, #decor, #journal { min-width:30px; padding-inline:.3em; }
+  nav { gap:4px; }
+}
+@media(max-width:355px) {
+  #decor span, #album span { display:none; }
+  #decor svg, #album svg { display:block; }
+  nav { gap:3px; }
+}

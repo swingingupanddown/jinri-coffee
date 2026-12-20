@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="计算手冲粉水比，观看分段注水演示，了解法压壶、爱乐压、摩卡壶和冷萃的做法。">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>手冲咖啡配方与步骤 · 一杯咖啡</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/coffee-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demonstration.css">
+  <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="reader.css">
+  <script async blocking="render" src="page-transitions.js"></script>
+  <script defer src="pour-over.js"></script>
+  <script defer src="coffee-art.js"></script>
+  <script defer src="demonstration.js"></script>
+  <script defer src="brew-scene.js"></script>
+  <script defer blocking="render" src="notes.js"></script>
+  <script defer blocking="render" src="reader.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="一杯咖啡首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <strong>一杯咖啡</strong>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="beans.html">咖啡豆</a>
+        <a href="pour-over.html" aria-current="page">手冲</a>
+        <a href="espresso.html">意式浓缩</a>
+        <a href="drinks.html">饮品图鉴</a>
+      </nav>
+      <div class="chapter-context">
+        <a class="source-link" data-source hidden></a>
+        <a class="cafe-link" href="simulator.html">咖啡模拟器 <span class="photo-arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <span class="reading-progress" data-progress aria-hidden="true"></span>
+  </header>
+  <main id="main" class="brew-notes pour-notes" tabindex="-1">
+    <div class="container article" data-chapter>
+      <section id="brew-overview" aria-labelledby="brew-title" tabindex="-1" data-section>
+        <header class="article-header">
+          <div class="article-lede">
+            <div class="chapter-label"><span>02</span> <em lang="en">Pour-over</em></div>
+            <h1 id="brew-title">手冲咖啡</h1>
+            <p>手冲靠重力让热水穿过咖啡粉，带出香气和滋味。滤纸截留细粉，咖啡液滴入下方的分享壶，口感通常较清爽。</p>
+            <p>用细口壶先浸湿咖啡粉，再分两次注水。滤杯和分享壶一起放在秤上，就能看到累计注水量。</p>
+            <div class="card-links brew-links">
+              <a class="button" href="#recipe">查看配方 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#more-methods">更多冲法 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="demonstration" id="practice" data-demo="pour-over" aria-label="滤纸、闷蒸与分段注水的手冲演示">
+            <div class="film-window">
+              <img src="assets/home-pour.webp" alt="滤纸、闷蒸与分段注水的手冲演示" width="1536" height="1024">
+              <canvas width="1440" height="860" aria-hidden="true"></canvas>
+              <span class="time-lapse">加速演示</span>
+            </div>
+            <figcaption hidden>
+              <div class="film-caption"><span data-cue></span><span data-reading></span></div>
+              <div class="transport">
+                <button type="button" data-play aria-label="暂停演示"></button>
+                <input type="range" aria-label="演示进度" min="0" max="100" value="0" step="1">
+                <button type="button" data-replay aria-label="重新播放" title="重新播放">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        </header>
+      </section>
+      <div class="brew-workbench" data-recipe tabindex="-1" role="group" aria-labelledby="recipe-title steps-title">
+        <section class="brew-recipe" id="recipe" aria-labelledby="recipe-title" tabindex="-1" data-section>
+          <div class="recipe-heading">
+            <h2 id="recipe-title">手冲配方</h2>
+            <p class="recipe-note">粉水比 1∶16，即每 1&nbsp;g 咖啡粉用 16&nbsp;g 水。选择粉量可计算用水量。</p>
+            <fieldset class="dose-control" id="dose-control" hidden>
+              <legend>咖啡粉用量</legend>
+              <label><input type="radio" name="coffee-dose" value="12"><span>12 g</span></label>
+              <label><input type="radio" name="coffee-dose" value="15" checked><span>15 g</span></label>
+              <label><input type="radio" name="coffee-dose" value="18"><span>18 g</span></label>
+              <label><input type="radio" name="coffee-dose" value="20"><span>20 g</span></label>
+            </fieldset>
+          </div>
+          <div class="recipe-results">
+            <dl class="recipe-stats">
+              <div><dt>咖啡粉</dt><dd><span id="dose-amount">15</span> <small>g</small></dd></div>
+              <div class="recipe-target"><dt>总注水量</dt><dd><span id="water-amount">240</span> <small>g</small></dd></div>
+              <div><dt>闷蒸用水</dt><dd><span id="bloom-amount">45</span> <small>g</small></dd></div>
+            </dl>
+            <p class="recipe-note">参考水温为 <strong>92–96&nbsp;°C</strong>。闷蒸用水已计入总量，注水过程中无需再次归零。</p>
+            <div class="recipe-links">
+              <a class="recipe-source" href="https://counterculturecoffee.com/pages/quick-easy-pour-over">手冲步骤参考</a>
+              <a href="#method">查看步骤 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <p class="visually-hidden" id="recipe-status" role="status"></p>
+        </section>
+        <section class="brew-method" id="method" aria-labelledby="steps-title" tabindex="-1" data-section>
+          <h2 id="steps-title">手冲步骤</h2>
+          <ol class="steps">
+            <li><h3>准备滤杯</h3><p>用热水润湿滤纸，倒掉壶中的水。加入中度研磨的咖啡粉，铺平后将秤归零。</p></li>
+            <li>
+              <h3>闷蒸约 30 秒</h3>
+              <p>从中心向外绕圈，注入 <span class="quantity"><strong id="bloom-water">45</strong> g</span> 水。浸湿的咖啡粉会排出气体，形成气泡。</p>
+              <div class="brew-timer" id="bloom-timer" hidden>
+                <span class="timer-readout" role="timer" aria-label="闷蒸剩余时间" id="timer-readout">00:30</span>
+                <button class="button timer-start" type="button" id="timer-toggle">开始计时</button>
+                <button class="button timer-reset" type="button" id="timer-reset" disabled>重置</button>
+                <span class="timer-track" aria-hidden="true"><span id="timer-progress"></span></span>
+                <p class="timer-status" id="timer-status" role="status"></p>
+              </div>
+            </li>
+            <li><h3>分两次注水</h3><p>先注至 <span class="quantity"><strong id="first-pour-target">143</strong> g</span>，待水位下降，再注至累计 <span class="quantity"><strong id="pour-water-target">240</strong> g</span>。</p></li>
+            <li><h3>品尝与调整</h3><p>滴滤接近结束时移开滤杯，轻摇分享壶。味道偏淡，下次可减少总水量。涩感明显，可尝试磨粗一些。</p></li>
+          </ol>
+        </section>
+      </div>
+      <section class="notes" id="more-methods" aria-labelledby="more-methods-title" tabindex="-1" data-section>
+        <h2 id="more-methods-title">更多冲泡方法</h2>
+        <nav class="note-tabs" aria-labelledby="more-methods-title">
+          <a href="#french-press" id="french-press-tab">法压壶</a>
+          <a href="#aeropress" id="aeropress-tab">爱乐压</a>
+          <a href="#moka-pot" id="moka-pot-tab">摩卡壶</a>
+          <a href="#cold-brew" id="cold-brew-tab">冷萃</a>
+        </nav>
+        <article class="note" id="french-press" aria-labelledby="french-press-tab">
+          <a class="note-link" href="#recipe">
+            <figure>
+              <span class="note-photo" style="--col: 0; --row: 1" role="img" aria-label="法压壶"></span>
+              <figcaption><span lang="en">French press</span>粗研磨 · 浸泡约 4 分钟<small>对照手冲配方 <span class="photo-arrow" aria-hidden="true"></span></small></figcaption>
+            </figure>
+          </a>
+          <div class="note-copy">
+            <h3>法压壶</h3>
+            <p>咖啡粉在壶中充分浸泡，再用金属滤网分离。与滤纸手冲相比，杯中会保留更多油脂和少量细粉，口感较厚。</p>
+            <dl>
+              <div><dt>准备</dt><dd>一杯可用 10 g 粗研磨咖啡粉和 180 mL 热水。先用热水温壶，倒掉温壶用水。</dd></div>
+              <div><dt>浸泡</dt><dd>倒入咖啡粉，加水浸湿粉层，轻搅后盖好壶盖。滤网停在上方，浸泡约 4 分钟。</dd></div>
+              <div><dt>过滤</dt><dd>缓慢压下滤网后倒出咖啡。若阻力很大，先停下检查，下次可试着磨粗一些。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://www.starbucksathome.com/brewing-guides/brewing-at-home/coffee-press">法压壶冲泡参考 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="aeropress" aria-labelledby="aeropress-tab">
+          <a class="note-link" href="#method">
+            <figure>
+              <span class="note-photo" style="--col: 1; --row: 1" role="img" aria-label="架在杯口的爱乐压"></span>
+              <figcaption><span lang="en">AeroPress</span>中细研磨 · 搅拌约 10 秒<small>比较手冲步骤 <span class="photo-arrow" aria-hidden="true"></span></small></figcaption>
+            </figure>
+          </a>
+          <div class="note-copy">
+            <h3>爱乐压</h3>
+            <p>短暂浸泡后，用活塞将咖啡液压过滤纸。以下用带 ④ 刻度的标准尺寸爱乐压示范。</p>
+            <dl>
+              <div><dt>准备</dt><dd>把圆形滤纸装进滤盖，拧紧在冲泡筒底部，正放在稳固、耐热的杯子上。</dd></div>
+              <div><dt>注水</dt><dd>加入一满量勺中细研磨的咖啡粉，轻摇铺平。注热水至 ④ 刻度，搅拌约 10 秒。</dd></div>
+              <div><dt>下压</dt><dd>插入活塞，扶稳筒身，缓慢均匀地下压。阻力大时先暂停，避免用力猛压。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://help.aeropress.com/en-US/i-heard-you-can-make-all-kinds-of-coffee-with-aeropress-what%E2%80%99s-the-easiest-way-to-start-322406">爱乐压入门配方 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="moka-pot" aria-labelledby="moka-pot-tab">
+          <figure class="note-related">
+            <span class="note-photo" style="--col: 2; --row: 1" role="img" aria-label="炉上的摩卡壶"></span>
+            <figcaption>
+              <span lang="en">Moka pot</span>
+              <span data-tip="摩卡壶是冲泡器具。菜单里的摩卡咖啡是加入巧克力和牛奶的咖啡，用意式浓缩也能制作。">摩卡壶和摩卡咖啡有什么关系？</span>
+              <a class="note-jump" href="drinks.html?from=moka-pot#caffe-mocha">看摩卡咖啡的配料 <span class="photo-arrow" aria-hidden="true"></span></a>
+            </figcaption>
+          </figure>
+          <div class="note-copy">
+            <h3>摩卡壶</h3>
+            <p>下壶受热后，压力推动热水向上穿过咖啡粉，咖啡液汇入上壶。成品较浓，适合直接饮用或加奶。</p>
+            <dl>
+              <div><dt>装水</dt><dd>向下壶加入常温水，让水面略低于安全阀下缘。准备适合摩卡壶的咖啡粉。</dd></div>
+              <div><dt>装粉</dt><dd>粉槽装满后轻轻刮平，无需压实。清理壶口的浮粉，再拧紧上下壶。</dd></div>
+              <div><dt>加热</dt><dd>用小火加热，听到明显的咕噜声就移开热源。待壶体完全冷却后再拆洗。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://www.bialetti.com/jp_en/moka-express-experience">摩卡壶使用说明 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="cold-brew" aria-labelledby="cold-brew-tab">
+          <figure class="note-related">
+            <span class="note-photo" style="--col: 3; --row: 1" role="img" aria-label="冷萃浸泡罐和加冰的咖啡"></span>
+            <figcaption>
+              <span lang="en">Cold brew</span>
+              <span data-tip="冷萃用冷水长时间浸泡咖啡粉，过滤后饮用。冰美式先用热水萃取浓缩，再加入水和冰。两种咖啡都能冷着喝，区别在萃取方式。">冷萃和冰美式有什么区别？</span>
+              <a class="note-jump" href="drinks.html?from=cold-brew#americano">观看美式制作 <span class="photo-arrow" aria-hidden="true"></span></a>
+            </figcaption>
+          </figure>
+          <div class="note-copy">
+            <h3>冷萃咖啡</h3>
+            <p>冷萃用冷水长时间浸泡咖啡粉。冰美式则先用热水萃取浓缩，再加水和冰。</p>
+            <dl>
+              <div><dt>准备</dt><dd>在干净的法压壶或带盖容器中放入 22 g 粗研磨咖啡粉，倒入 180 mL 凉水。</dd></div>
+              <div><dt>浸泡</dt><dd>搅匀至粉层湿润，加盖冷藏约 12 小时，再用滤网或滤纸分离咖啡渣。</dd></div>
+              <div><dt>饮用</dt><dd>这份配方得到的是冷萃浓缩液。先用 1 份咖啡液配 1 份水，再按口味加水或冰。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://www.starbucksathome.com/brewing-guides/brewing-at-home/coffee-press-cold-brew">冷萃配方参考 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html">回目录</a>
+      <a href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
+      <a href="espresso.html">下一章　意式浓缩 <span aria-hidden="true">→</span></a>
+    </div>
+  </footer>
+</body>
+</html>

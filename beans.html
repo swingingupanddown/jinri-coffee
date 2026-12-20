@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="认识豆种、处理法和烘焙度，比较单一产地与拼配，按用量选购并保存咖啡豆。">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>咖啡豆的烘焙与选购 · 一杯咖啡</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/coffee-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="reader.css">
+  <script async blocking="render" src="page-transitions.js"></script>
+  <script defer blocking="render" src="notes.js"></script>
+  <script defer blocking="render" src="reader.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="一杯咖啡首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <strong>一杯咖啡</strong>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="beans.html" aria-current="page">咖啡豆</a>
+        <a href="pour-over.html">手冲</a>
+        <a href="espresso.html">意式浓缩</a>
+        <a href="drinks.html">饮品图鉴</a>
+      </nav>
+      <div class="chapter-context">
+        <a class="source-link" data-source hidden></a>
+        <a class="cafe-link" href="simulator.html">咖啡模拟器 <span class="photo-arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <span class="reading-progress" data-progress aria-hidden="true"></span>
+  </header>
+  <main id="main" class="beans-notes" tabindex="-1">
+    <div class="container article" data-chapter>
+      <section id="beans-overview" aria-labelledby="beans-overview-title" tabindex="-1" data-section>
+        <header class="article-header">
+          <div class="article-lede">
+            <div class="chapter-label"><span>01</span> <em lang="en">Coffee beans</em></div>
+            <h1 id="beans-overview-title">咖啡豆的烘焙度</h1>
+            <p>烘焙时，咖啡生豆的颜色逐渐变深。浅烘通常保留较多花香与果酸，深烘的烘烤香和苦味更明显。</p>
+            <p>选豆时，先看烘焙度，再看豆种、处理法和风味词。冲泡时还可以改变粉量和水量的比例，调节浓淡。</p>
+            <div class="card-links">
+              <a class="text-link" href="#roasts">比较风味 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#bean-basics">豆种与处理 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#buying-beans">豆袋标签 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="article-plate">
+            <img src="assets/roast-study.webp" srcset="assets/roast-study-small.webp 768w, assets/roast-study.webp 1280w" sizes="(max-width: 680px) 93vw, min(51vw, 640px)" alt="三组由浅褐到深褐的咖啡豆颜色示意" width="1280" height="853">
+            <figcaption class="plate-caption">
+              <a href="#light-roast">浅烘 <span class="photo-arrow" aria-hidden="true"></span></a>
+              <a href="#medium-roast">中烘 <span class="photo-arrow" aria-hidden="true"></span></a>
+              <a href="#dark-roast">深烘 <span class="photo-arrow" aria-hidden="true"></span></a>
+            </figcaption>
+          </figure>
+        </header>
+      </section>
+      <section class="roast-index" id="roasts" aria-labelledby="roast-title" tabindex="-1" data-section>
+        <h2 id="roast-title">三种烘焙度的风味</h2>
+        <p class="comparison-note">各家烘焙标准略有差异。用相同配方冲泡同一款豆子，更容易比较烘焙度对风味的影响。</p>
+        <ul class="roast-entries" role="list">
+          <li class="roast-entry" id="light-roast" tabindex="-1">
+            <h3><span class="roast-bean" aria-hidden="true"></span>浅烘</h3>
+            <p>果酸明显，常有柑橘或莓果般的酸甜感，有时伴有花香。</p>
+            <p class="roast-taste"><strong>适合</strong> 喜欢清爽果香和轻盈口感的人。</p>
+          </li>
+          <li class="roast-entry" id="medium-roast" tabindex="-1">
+            <h3><span class="roast-bean" aria-hidden="true"></span>中烘</h3>
+            <p>酸味较柔和，果香与烘烤香并存，常带有焦糖或坚果香。</p>
+            <p class="roast-taste"><strong>适合</strong> 偏好酸甜平衡、偶尔加奶的人。</p>
+          </li>
+          <li class="roast-entry" id="dark-roast" tabindex="-1">
+            <h3><span class="roast-bean" aria-hidden="true"></span>深烘</h3>
+            <p>苦味和烘烤香较突出，类似黑巧克力，有时带有烟熏味。</p>
+            <p class="roast-taste"><strong>适合</strong> 喜欢低酸感、加奶后仍想保留浓郁咖啡味的人。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="notes" id="bean-basics" aria-labelledby="bean-basics-title" tabindex="-1" data-section>
+        <h2 id="bean-basics-title">认识咖啡豆</h2>
+        <nav class="note-tabs" aria-labelledby="bean-basics-title">
+          <a href="#coffee-species" id="coffee-species-tab">豆种</a>
+          <a href="#bean-process" id="bean-process-tab">处理法</a>
+          <a href="#coffee-blends" id="coffee-blends-tab">拼配</a>
+          <a href="#bean-storage" id="bean-storage-tab">保存</a>
+        </nav>
+        <article class="note" id="coffee-species" aria-labelledby="coffee-species-tab">
+          <a class="note-link" href="#buying-beans">
+            <figure>
+              <span class="note-photo" style="--col: 0; --row: 0" role="img" aria-label="枝头成熟的咖啡果实"></span>
+              <figcaption><span lang="en">Species &amp; varieties</span>咖啡果中的种子就是咖啡豆<small>读懂豆袋标签 <span class="photo-arrow" aria-hidden="true"></span></small></figcaption>
+            </figure>
+          </a>
+          <div class="note-copy">
+            <h3>豆种和品种有什么区别？</h3>
+            <p>「阿拉比卡」是豆种，「波旁」是其中一个品种。两个名字可以同时出现在同一包豆上。</p>
+            <dl>
+              <div><dt>豆种</dt><dd>市场上常见的是阿拉比卡和中果咖啡，后者也常叫罗布斯塔。</dd></div>
+              <div><dt>品种</dt><dd>波旁、铁皮卡都属于阿拉比卡。只看「100% 阿拉比卡」，还无法判断具体品种。</dd></div>
+              <div><dt>选购</dt><dd>想找花香或果酸时，先对照包装上的风味词和烘焙度。品种相同，生长环境和处理方式不同，味道也会有差异。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://varieties.worldcoffeeresearch.org/about-the-catalog/whats-included">豆种目录 <span aria-hidden="true">↗</span></a>
+              <a href="https://varieties.worldcoffeeresearch.org/varieties/bourbon">波旁品种资料 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="bean-process" aria-labelledby="bean-process-tab">
+          <a class="note-link" href="#roasts">
+            <figure>
+              <span class="note-photo" style="--col: 1; --row: 0" role="img" aria-label="在阳光下晾晒咖啡豆"></span>
+              <figcaption><span lang="en">Processing</span>果皮、果肉、果胶与种子<small>比较烘焙度 <span class="photo-arrow" aria-hidden="true"></span></small></figcaption>
+            </figure>
+          </a>
+          <div class="note-copy">
+            <h3>果肉在什么时候去掉？</h3>
+            <p>咖啡果由外到内有果皮、果肉、果胶和种子等部分。处理法决定干燥时保留哪些部分。</p>
+            <dl>
+              <div><dt>水洗</dt><dd>干燥前去除果皮、果肉和黏性果胶。杯中风味往往较清晰，酸质容易辨认。</dd></div>
+              <div><dt>日晒</dt><dd>整颗果实一起干燥，之后再去掉外层。常有成熟水果般的香气，口感也可能更饱满。</dd></div>
+              <div><dt>蜜处理</dt><dd>去皮后连同部分果胶一起干燥。「蜜」指黏稠的果胶，处理时不用加蜂蜜。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://counterculturecoffee.com/blogs/counter-culture-coffee/coffee-basics-flavor-factors">处理法与风味 <span aria-hidden="true">↗</span></a>
+              <a href="https://counterculturecoffee.com/blogs/counter-culture-coffee/coffee-basics-honey-processing-2">蜜处理过程 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="coffee-blends" aria-labelledby="coffee-blends-tab">
+          <figure class="note-related">
+            <span class="note-photo" style="--col: 2; --row: 0" role="img" aria-label="两种烘焙度的咖啡豆"></span>
+            <figcaption>
+              <span lang="en">Origins &amp; blends</span>
+              <span data-tip="不同批次的豆子可以组合出想要的风味。加奶会柔化苦味，带有坚果、可可香气的拼配在奶咖里更容易尝出来。">为什么奶咖常用拼配？</span>
+              <a class="note-jump" href="drinks.html?from=coffee-blends#compare-drinks">比较饮品配料 <span class="photo-arrow" aria-hidden="true"></span></a>
+            </figcaption>
+          </figure>
+          <div class="note-copy">
+            <h3>单一产地与拼配怎么选？</h3>
+            <p>单一产地强调来源，拼配强调多款豆的组合。两者都能用于手冲或意式机。</p>
+            <dl>
+              <div><dt>单一产地</dt><dd>来源可能是一片产区，也可能细到一座庄园。比较时可看标签写到哪一级。</dd></div>
+              <div><dt>拼配</dt><dd>一款豆提供坚果香，另一款增加果香。换季时调整组合，有助于稳定风味。</dd></div>
+              <div><dt>对比尝试</dt><dd>常喝奶咖可选风味稳定的拼配。比较产区时，可选烘焙度相近的单一产地豆。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://unionroasted.com/pages/10-steps-to-great-coffee">选豆参考 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+        <article class="note" id="bean-storage" aria-labelledby="bean-storage-tab">
+          <figure class="note-related">
+            <span class="note-photo" style="--col: 3; --row: 0" role="img" aria-label="密封罐与咖啡豆袋"></span>
+            <figcaption>
+              <span lang="en">Coffee storage</span>
+              <span data-tip="每天用 15 克豆，250 克大约能冲 16 杯。按自己喝完一包的时间选包装，开封后密封，避光、防潮。">一包豆能喝多久？</span>
+              <a class="note-jump" href="pour-over.html?from=bean-storage#recipe">计算手冲用量 <span class="photo-arrow" aria-hidden="true"></span></a>
+            </figcaption>
+          </figure>
+          <div class="note-copy">
+            <h3>一包豆能冲几杯？</h3>
+            <p>每天用 15 g 咖啡粉冲一杯，一包 200 g 的豆子可以冲 13 杯，还剩 5 g。每天冲两杯，一包大约能用一周。</p>
+            <dl>
+              <div><dt>购买</dt><dd>记录每杯用粉量和每天的杯数。偶尔冲泡时，选小包装更容易在香气明显时喝完。</dd></div>
+              <div><dt>开封</dt><dd>挤出袋内多余空气后封紧袋口，或换用密封罐，放在阴凉、干燥、避光处。</dd></div>
+              <div><dt>研磨</dt><dd>磨成粉后，咖啡接触空气的面积增加，香气更容易散失。建议每次现磨。</dd></div>
+            </dl>
+            <footer>延伸阅读
+              <a href="https://www.starbucksathome.com/brewing-guides/at-home-tips/how-store-coffee-beans">保存方法 <span aria-hidden="true">↗</span></a>
+            </footer>
+          </div>
+        </article>
+      </section>
+      <section id="buying-beans" aria-labelledby="bag-title" tabindex="-1" data-section>
+        <h2 id="bag-title">读懂豆袋标签</h2>
+        <div class="bag-guide">
+          <figure class="bag-label">
+            <figcaption>咖啡豆标签示例</figcaption>
+            <strong>哥伦比亚</strong>
+            <p lang="en">Colombia</p>
+            <dl>
+              <div><dt>处理方式</dt><dd>水洗</dd></div>
+              <div><dt>烘焙度</dt><dd>中烘</dd></div>
+              <div><dt>风味</dt><dd>柑橘、焦糖、坚果</dd></div>
+              <div><dt>规格</dt><dd>整豆 · 200 g</dd></div>
+            </dl>
+          </figure>
+          <dl class="bag-notes">
+            <div><dt>产地与处理方式</dt><dd>产地指种植地点。水洗豆先去除果皮和果肉再干燥，日晒豆通常整果干燥。</dd></div>
+            <div><dt>烘焙度与风味</dt><dd>这包中烘豆可能有柑橘般的酸香，余味让人联想到焦糖和坚果。<a href="https://counterculturecoffee.com/blogs/counter-culture-coffee/coffee-basics-tasting-notes">风味词说明</a></dd></div>
+            <div><dt>整豆与研磨</dt><dd>整豆可在冲泡前研磨。请店员代磨时，说明所用器具。手冲用粉通常比意式浓缩用粉粗。</dd></div>
+          </dl>
+        </div>
+        <aside class="next-panel" aria-label="继续阅读">
+          <h2>选择冲泡方式</h2>
+          <div class="card-links">
+            <a class="text-link" href="pour-over.html?from=buying-beans">手冲咖啡 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="espresso.html?from=buying-beans">意式浓缩 <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html">回目录</a>
+      <a href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
+      <a href="pour-over.html">下一章　手冲 <span aria-hidden="true">→</span></a>
+    </div>
+  </footer>
+</body>
+</html>

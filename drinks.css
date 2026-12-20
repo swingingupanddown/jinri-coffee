@@ -1,0 +1,141 @@
+.menu-notes .article { padding-top: clamp(22px, 3.1vw, 46px); }
+.menu-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.menu-header .chapter-label { grid-column: 1 / -1; margin-bottom: 0; }
+.menu-header h1 { font: 600 clamp(33px, 3.35vw, 48px)/1.22 var(--display); color: var(--green); }
+.menu-header a { align-self: end; }
+.drink-picker {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0,1fr));
+  margin-top: clamp(16px, 2vw, 28px);
+  border-block: 1px solid var(--line);
+}
+.drink-picker a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1vw, 14px);
+  padding: 17px 0;
+  font-size: clamp(16px, 1.4vw, 20px);
+  color: var(--green);
+  text-decoration: none;
+}
+.drink-picker a::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% -1px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+.drink-picker [aria-current] { color: var(--accent-dark); font-weight: 700; }
+.drink-picker [aria-current]::after { transform: scaleX(1); }
+.drink-swatch {
+  width: clamp(34px, 3.5vw, 48px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+  background: url("assets/cafe-flight-small.webp") 10% 39% / 460% auto no-repeat;
+}
+.drink-picker [aria-current] .drink-swatch { outline: 1px solid #956341; outline-offset: 3px; }
+.drink-picker a:nth-child(2) .drink-swatch { background-position: 51% 43%; background-size: 600% auto; }
+.drink-picker a:nth-child(3) .drink-swatch { background-position: 86% 43%; background-size: 600% auto; }
+.drink-picker a:nth-child(n+4) .drink-swatch, .cup-sample:nth-child(n+4) figcaption::before {
+  background: url("assets/coffee-journal.webp") var(--drink-x) 94.5% / 514% auto no-repeat;
+}
+:is(.drink-picker a, .cup-sample):nth-child(4) { --drink-x: 3.6%; }
+:is(.drink-picker a, .cup-sample):nth-child(5) { --drink-x: 34.4%; }
+:is(.drink-picker a, .cup-sample):nth-child(6) { --drink-x: 65.55%; }
+:is(.drink-picker a, .cup-sample):nth-child(7) { --drink-x: 96.4%; }
+.menu-notes .drink-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.51fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 26px clamp(32px, 4.2vw, 66px);
+  border-top: none;
+  margin-top: 0;
+  padding-top: clamp(26px, 3.2vw, 48px);
+}
+.drink-guide .demonstration { position: sticky; top: calc(var(--masthead) + 20px); }
+.menu-entry { grid-column: 2; color: var(--muted); font-size: clamp(16px, 1.25vw, 18px); line-height: 1.72; }
+.menu-name { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.menu-name h2 { font-size: clamp(30px, 3.1vw, 46px); }
+.menu-name em { font: italic clamp(18px, 1.7vw, 24px) Georgia, serif; color: var(--accent-dark); }
+.menu-entry > p { margin-block: 12px 20px; }
+.menu-entry dl > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.menu-entry dt { color: var(--accent-dark); font-weight: 700; }
+.menu-entry footer, .latte-flavor {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.menu-entry footer a, .latte-flavor button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  gap: .4em;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: .26em;
+  text-decoration-color: #bba78b;
+}
+.menu-entry summary { padding-block: 9px; font-size: 16px; color: var(--green); cursor: pointer; }
+.menu-entry details p { font-size: 16px; }
+.latte-flavor button { border: 0; padding: 0; cursor: pointer; background: transparent; font: inherit; }
+.menu-entry :is(a, button, summary):hover { color: var(--accent-dark); }
+.recipe-more { margin-top: 20px; }
+.drink-layers .layer-medium { flex-grow: 2; }
+.drink-layers .layer-coffee.layer-tall { flex-grow: 4; }
+.drink-layers .layer-chocolate { background: #855439; color: #fff7ed; }
+.drink-layers .layer-ice { background: #f0dfbe; }
+@media (hover: hover) {
+  .drink-picker a:hover .drink-swatch { transform: translateY(-3px); }
+  .drink-picker a:not([aria-current]):hover::after { transform: scaleX(.48); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drink-picker a, .drink-swatch, .drink-picker a::after { transition: transform 240ms cubic-bezier(.2,.85,.3,1), color 180ms; }
+  .drink-picker a:active { transform: scale(.96); color: var(--accent-dark); }
+  .menu-entry { animation: menu-in 520ms cubic-bezier(.23,1,.32,1); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(7px); } }
+}
+@media (max-width: 980px) {
+  .drink-picker a { flex-direction: column; padding: 13px 0 8px; gap: 6px; }
+  .menu-notes .drink-guide { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 25px; }
+  .menu-entry dl > div { padding-block: 9px; gap: 12px; }
+  .menu-entry > p { margin-block: 10px 14px; }
+}
+@media (max-width: 760px) {
+  .menu-notes .drink-guide { grid-template-columns: 1fr; gap: 18px; }
+  .menu-entry { grid-column: 1; }
+  .drink-guide .demonstration { position: static; }
+  .menu-header a { font-size: 14px; }
+  .menu-name h2 { font-size: 28px; }
+}
+@media (max-width: 580px) {
+  .drink-picker { grid-template-columns: repeat(8, minmax(0, 1fr)); padding-block: 5px; }
+  .drink-picker a { grid-column: span 2; font-size: 15px; padding-block: 11px 6px; gap: 4px; }
+  .drink-picker a:nth-child(5) { grid-column: 2 / 4; }
+  .drink-picker a::after { inset-inline: 18%; }
+  .drink-swatch { width: 39px; }
+  .menu-notes .drink-guide { padding-top: 20px; }
+  .menu-notes .article { padding-block-start: 20px; }
+}
+@media (max-width: 359px) {
+  .menu-header h1 { font-size: 29px; }
+  .menu-header a { min-height: 34px; font-size: 13px; }
+}
+@media (forced-colors: active) { .drink-picker [aria-current] { text-decoration: underline; } }

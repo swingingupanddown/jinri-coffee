@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从豆种、处理法和烘焙度开始选豆，了解六种咖啡制作方法，观看手冲与意式萃取演示，比较七款咖啡饮品。">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>一杯咖啡 · 选豆、冲泡和点单</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/coffee-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script async blocking="render" src="page-transitions.js"></script>
+  <script defer blocking="render" src="home.js"></script>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="一杯咖啡首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <strong>一杯咖啡</strong>
+      </a>
+      <a class="cafe-link" href="simulator.html">咖啡模拟器 <span class="photo-arrow" aria-hidden="true"></span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="home-cover" id="cover" aria-labelledby="hero-title">
+      <a class="home-hero" data-hero href="pour-over.html#practice" aria-labelledby="hero-title hero-action">
+        <span class="hero-scene">
+          <img class="hero-photo" src="assets/home-pour.webp" alt="" width="1536" height="1024" fetchpriority="high" data-hero-photo>
+        </span>
+        <div class="hero-content">
+          <div class="hero-caption">
+            <h1 id="hero-title">从一杯咖啡开始</h1>
+            <p>比较咖啡豆和饮品的风味，观看手冲与意式浓缩的制作过程。</p>
+          </div>
+          <span class="hero-start" id="hero-action">观看手冲 <span class="start-arrow" aria-hidden="true"></span></span>
+        </div>
+      </a>
+      <nav class="cover-chapters" id="guides" aria-label="咖啡指南">
+        <a id="bean-guide" href="beans.html">
+          <span class="chapter-photo"><img src="assets/roast-study-small.webp" alt="" width="768" height="512"></span>
+          <span class="chapter-title">咖啡豆 <em lang="en">Coffee beans</em><span class="photo-arrow" aria-hidden="true"></span></span>
+        </a>
+        <a id="brew" href="pour-over.html">
+          <span class="chapter-photo"><img src="assets/brew.jpg" alt="" width="512" height="512"></span>
+          <span class="chapter-title">手冲咖啡 <em lang="en">Pour-over</em><span class="photo-arrow" aria-hidden="true"></span></span>
+        </a>
+        <a href="espresso.html">
+          <span class="chapter-photo"><img src="assets/espresso-pull.webp" alt="" width="1536" height="1024"></span>
+          <span class="chapter-title">意式浓缩 <em lang="en">Espresso</em><span class="photo-arrow" aria-hidden="true"></span></span>
+        </a>
+        <a id="menu-guide" href="drinks.html">
+          <span class="chapter-photo"><img src="assets/cafe-flight-small.webp" alt="" width="768" height="512"></span>
+          <span class="chapter-title">饮品图鉴 <em lang="en">Drinks</em><span class="photo-arrow" aria-hidden="true"></span></span>
+        </a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

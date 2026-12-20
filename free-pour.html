@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>拉花练习 · 今日有咖啡</title>
+  <link rel="icon" href="assets/coffee-icon.png">
+  <link rel="stylesheet" href="cafe/free-pour.css">
+  <script defer src="cafe/free-pour.js"></script>
+  <script defer src="cafe/pour-view.js"></script>
+  <script defer src="cafe/pour-desk.js"></script>
+</head>
+<body>
+  <header>
+    <h1><a href="index.html" aria-label="一杯咖啡首页"><img src="assets/coffee-icon.png" width="42" height="42" alt=""></a><span data-copy="title">拉花练习</span></h1>
+    <nav aria-label="Mode">
+      <button data-mode="jug" aria-pressed="true" data-copy="jug">自己练习</button>
+      <button id="watch" data-mode="watch" aria-pressed="false" data-copy="watch">看示范</button>
+    </nav>
+    <div class="tools">
+      <a href="simulator.html?practice=latte" data-copy="original">回吧台练习</a>
+      <button id="language">EN</button>
+      <button id="help" data-copy="how">操作说明</button>
+    </div>
+  </header>
+  <main>
+    <section class="work">
+      <div class="scene">
+        <canvas id="bar" width="420" height="294" tabindex="0" aria-label="Latte art"></canvas>
+        <div class="meter">
+          <div><span data-copy="drink">杯中</span> <b id="amount"></b> <small>/ 196 mL</small></div>
+          <div class="track"><i id="level"></i><i id="art-mark"></i></div>
+          <div id="cup-status"></div>
+        </div>
+        <button id="try" data-copy="try" hidden>我来试试</button>
+      </div>
+      <div class="guide">
+        <div class="cue">
+          <div class="cue-title"><i aria-hidden="true"></i><h2 id="step" aria-live="polite"></h2></div>
+          <p id="tip"></p>
+        </div>
+        <div class="transport">
+          <button id="lesson" aria-pressed="false">展翼郁金香教程</button>
+          <button id="play" class="primary"></button>
+          <button id="speed" aria-pressed="false">1×</button>
+          <button id="reset" data-copy="reset">重来</button>
+        </div>
+        <input id="timeline" type="range" min="0" max="630" step="1" value="0" aria-label="Replay position">
+      </div>
+    </section>
+    <aside>
+      <div class="sheet">
+        <div class="sheet-head"><h2 data-copy="profile">侧面观察</h2><span id="state"></span></div>
+        <canvas id="profile" width="206" height="104" aria-label="Side view"></canvas>
+        <div class="values">
+          <div><span data-copy="gap">壶嘴距离</span><b id="gap"></b> mm</div>
+          <div><span data-copy="flow">流量</span><b id="flow"></b> mL/s</div>
+          <div><span data-copy="stock">剩余牛奶</span><b id="stock"></b> mL</div>
+        </div>
+      </div>
+      <div class="sheet controls">
+        <div id="patterns" role="group" aria-labelledby="pattern-label">
+          <h2 id="pattern-label" data-copy="pattern">示范图案</h2>
+          <button data-pattern="heart" aria-pressed="false" data-copy="heart">爱心</button>
+          <button data-pattern="rosetta" aria-pressed="false" data-copy="rosetta">叶子</button>
+          <button data-pattern="tulip" aria-pressed="true" data-copy="tulip">展翼郁金香</button>
+        </div>
+        <div id="tulip-steps" hidden>
+          <h2 id="lesson-title">展翼郁金香</h2>
+          <div class="steps" role="group" aria-labelledby="lesson-title">
+            <button id="stage-0" data-copy="mix">融合</button>
+            <button id="stage-1" data-copy="base">铺底</button>
+            <button id="stage-2" data-copy="petal">叠推</button>
+            <button id="stage-3" data-copy="bud">花苞</button>
+            <button id="stage-4" data-copy="sweep">收尾</button>
+          </div>
+        </div>
+        <div id="pour-guide">
+          <h2 data-copy="controls">倒奶操作</h2>
+          <div id="mouse-guide">
+            <p id="left"><i class="mouse-icon"></i><b data-copy="left">左键</b><span data-copy="high">高位注奶</span></p>
+            <p id="left-shift"><i class="mouse-icon"></i><b data-copy="leftShift">左键 + Shift</b><span data-copy="low">贴面拉花</span></p>
+          </div>
+          <div id="touch-guide" hidden>
+            <button id="high" data-copy="high" aria-pressed="true">高位注奶</button>
+            <button id="low" data-copy="low" aria-pressed="false">贴面拉花</button>
+          </div>
+          <p id="gesture"></p>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <dialog id="instructions" aria-labelledby="helpTitle">
+    <div class="sheet-head"><h2 id="helpTitle" data-copy="how">操作说明</h2><button id="close" autofocus data-copy="close">关闭</button></div>
+    <div id="manual"></div>
+  </dialog>
+</body>
+</html>
