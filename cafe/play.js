@@ -110,8 +110,8 @@
   const cupButtons = cups.map(({ shape }, index) => {
     const pick = document.createElement("button");
     const picture = document.createElement("canvas");
-    picture.width = 104;
-    picture.height = 76;
+    picture.width = 208;
+    picture.height = 152;
     picture.setAttribute("aria-hidden", "true");
     const tag = document.createElement("span");
     pick.append(picture, tag);
@@ -132,7 +132,9 @@
       pick.querySelector("span").textContent = iced ? cup.name.replace(/纸杯$/, "") : cup.name;
       pick.title = !iced && cup.shape === "paper" ? "纸杯可选雪顶，也可以亲手拉花" : name;
       pick.setAttribute("aria-label", name);
-      CafePixels.drawCup(pick.querySelector("canvas").getContext("2d"), index, iced, cupArt);
+      const surface = pick.querySelector("canvas").getContext("2d");
+      surface.setTransform(2, 0, 0, 2, 0, 0);
+      CafePixels.drawCup(surface, index, iced, cupArt);
     });
   }
 
@@ -1449,8 +1451,16 @@
     shift.started = true;
     show("work");
   }
+  else if (shift.lesson && window.cafeOpening?.resume) {
+    shift.started = guide = true;
+    const progress = window.cafeOpening.resume(shift);
+    amount = progress?.amount || 0;
+    show("work");
+    if (progress?.running) operate();
+  }
   else show("room");
   if (url.searchParams.get("album") === "open") album.open();
   if (url.searchParams.get("album") === "chestnut") album.open(-2);
   requestAnimationFrame(update);
+  window.cafeOpening?.ready();
 })();

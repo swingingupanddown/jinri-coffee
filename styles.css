@@ -216,8 +216,7 @@ h3 { font: 600 21px/1.35 var(--display); }
 #dark-roast { --bean-x: 88%; }
 .roast-entry { scroll-margin-block-start: 20px; }
 
-.comparison-note { margin-block: -4px 18px; color: var(--muted); font-size: 16px; }
-.menu-flight { border-block-end: 1px solid var(--line); }
+.comparison-note { color: var(--muted); font-size: 15px; }
 .cup-sample {
   position: relative;
   display: grid;
@@ -243,8 +242,8 @@ h3 { font: 600 21px/1.35 var(--display); }
   border-radius: 50%;
   background: url("assets/cafe-flight-small.webp") 10% 39% / 460% auto no-repeat;
 }
-.cup-sample:nth-child(2) figcaption::before { background-position: 51% 43%; background-size: 600% auto; }
-.cup-sample:nth-child(3) figcaption::before { background-position: 86% 43%; background-size: 600% auto; }
+.menu-entry:nth-child(2) .cup-sample figcaption::before { background-position: 51% 43%; background-size: 600% auto; }
+.menu-entry:nth-child(3) .cup-sample figcaption::before { background-position: 86% 43%; background-size: 600% auto; }
 .cup-sample figcaption a {
   justify-self: start;
   color: var(--green);
@@ -533,7 +532,7 @@ h3 { font: 600 21px/1.35 var(--display); }
   .bag-notes dt { font-size: 18px; }
   .bag-notes dd { margin: 0; font-size: 16px; }
   .cup-sample figcaption span { font-size: 14px; }
-  .comparison-note { margin-block-end: 12px; font-size: 15px; }
+  .comparison-note { font-size: 14px; }
   .roast-entry { grid-template-columns: 1fr; gap: 8px; padding-block: 20px; }
   .roast-taste strong { display: inline; margin-inline-end: 4px; }
   .recipe-stats > div { padding: 12px 4px; }

@@ -488,12 +488,14 @@ nav { gap: clamp(8px, 1.5vmin, 18px); }
 }
 .cup-row canvas {
   position: relative;
-  top: 4%;
-  height: calc(94% - var(--rail));
+  top: 3%;
+  height: calc(99% - var(--rail));
   width: 100%;
+  image-rendering: auto;
   min-height: 0;
   object-fit: contain;
   object-position: center bottom;
+  transform-origin: center bottom;
 }
 .cup-row span {
   position: relative;
@@ -518,7 +520,8 @@ nav { gap: clamp(8px, 1.5vmin, 18px); }
   background: #89502b;
   box-shadow: 0 1px #fff7c5;
 }
-.cup-row button:is(:hover, :focus-visible) canvas { filter: brightness(1.08); transform: translateY(-4%); }
+.cup-row button:is(:hover, :focus-visible) canvas { filter: brightness(1.09); transform: translateY(-3%) scale(1.045); }
+.cup-row button:active canvas { transform: scale(.94); }
 .cup-row button:is(:hover, :focus-visible, [aria-current="true"]) span {
   color: #fffdd8;
   background: var(--green);
@@ -1087,6 +1090,7 @@ input {
   #choices .btn { padding: .3em .54em; }
 }
 @media (max-width: 560px) {
+  #cup-shelf { height: min(93cqh, 85cqw); }
   .cup-row { padding-inline: 0; }
   .cup-row span { padding: 0; justify-content: center; font-size: min(.78rem, 3.2vw); }
   .cup-row span::before, .cup-row span::after { display: none; }
@@ -1133,6 +1137,10 @@ input {
   .portrait { flex-basis: 5rem; }
   #ticket { font-size: .88rem; min-width: auto; max-width: 35%; }
   #work { bottom: 111px; }
+  #cup-shelf { --rail: 18px; width: min(94cqw, 210cqh, 51rem); }
+  .cup-row { padding-inline: 0; }
+  .cup-row span { padding: 0; justify-content: center; font-size: 11px; white-space: nowrap; }
+  .cup-row span::before, .cup-row span::after { display: none; }
   nav span { display: none; }
   .tools, #choices { gap: .4rem; }
   #choices .btn { min-height: 2rem; padding-block: .2em; }

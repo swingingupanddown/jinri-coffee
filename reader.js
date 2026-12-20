@@ -10,7 +10,12 @@
     ["cold-brew", ["冷萃", "pour-over.html#cold-brew"]],
     ["espresso-steps", ["萃取步骤", "espresso.html#method"]],
     ["espresso-ratio", ["浓淡", "espresso.html#espresso-ratio"]],
-    ["compare-drinks", ["配料对照", "drinks.html#compare-drinks"]],
+    ["compare-drinks", ["配料说明", "drinks.html#compare-drinks"]],
+    ["latte", ["拿铁", "drinks.html#latte"]],
+    ["cappuccino", ["卡布奇诺", "drinks.html#cappuccino"]],
+    ["americano", ["美式", "drinks.html#americano"]],
+    ["flat-white", ["馥芮白", "drinks.html#flat-white"]],
+    ["espresso-macchiato", ["玛奇朵", "drinks.html#espresso-macchiato"]],
     ["caffe-mocha", ["摩卡", "drinks.html#caffe-mocha"]],
     ["affogato", ["阿芙佳朵", "drinks.html#affogato"]]
   ]);

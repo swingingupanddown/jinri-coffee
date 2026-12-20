@@ -5,9 +5,25 @@
   const links = [...picker.querySelectorAll("a")];
   const cards = new Map([...document.querySelectorAll(".menu-entry")].map(card => [card.id, card]));
   const figure = document.getElementById("drink-film");
+  const recipe = document.querySelector(".recipe-more");
   const flavor = document.querySelector(".latte-flavor");
   const variant = flavor.querySelector("button");
+  const latteSample = cards.get("latte").querySelector(".cup-sample");
   let active, film;
+
+  function setLatteBase(matcha) {
+    const name = matcha ? "抹茶拿铁" : "拿铁";
+    variant.setAttribute("aria-pressed", String(matcha));
+    variant.textContent = matcha ? "切换咖啡拉花" : "切换抹茶拉花";
+    latteSample.classList.toggle("matcha", matcha);
+    latteSample.querySelector("a").textContent = name;
+    latteSample.querySelector("span").textContent = matcha ? "抹茶清香，奶味柔和" : "奶味柔和，质地顺滑";
+    latteSample.querySelector("ul").setAttribute("aria-label", name + "配料");
+    latteSample.querySelector(".layer-coffee").textContent = matcha ? "抹茶液" : "浓缩";
+    recipe.hidden = matcha;
+    figure.setAttribute("aria-label", name + "制作演示");
+    film?.load(drinkScene.clip(matcha ? "matcha" : "latte"));
+  }
 
   function select(id) {
     if (!cards.has(id)) id = "latte";
@@ -18,9 +34,13 @@
       if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
-    variant.setAttribute("aria-pressed", "false");
-    variant.textContent = "切换抹茶拉花";
-    const name = cards.get(id).querySelector("h2").textContent;
+    const entry = cards.get(id);
+    const guide = entry.querySelector(".drink-guide");
+    if (figure.parentElement !== guide) guide.prepend(figure);
+    recipe.href = "espresso.html?from=" + id + "#recipe";
+    if (id === "latte") return setLatteBase(false);
+    recipe.hidden = Boolean(entry.querySelector('a[href^="espresso.html"][href$="#recipe"]'));
+    const name = entry.querySelector("h2").textContent;
     figure.setAttribute("aria-label", name + "制作演示");
     film?.load(drinkScene.clip(id));
   }
@@ -38,6 +58,7 @@
     if (!cards.has(id) || event.defaultPrevented || event.button !== 0 ||
       event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
+    if (link.closest(".cup-sample") && id === active && film) figure.querySelector("[data-replay]").click();
     select(id);
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     if (!picker.contains(link)) {
@@ -60,11 +81,7 @@
   select(location.hash.slice(1));
 
   variant.addEventListener("click", () => {
-    const matcha = variant.getAttribute("aria-pressed") !== "true";
-    variant.setAttribute("aria-pressed", String(matcha));
-    variant.textContent = matcha ? "切换咖啡拉花" : "切换抹茶拉花";
-    figure.setAttribute("aria-label", matcha ? "抹茶拿铁制作演示" : "拿铁制作演示");
-    film.load(drinkScene.clip(matcha ? "matcha" : "latte"));
+    setLatteBase(variant.getAttribute("aria-pressed") !== "true");
   });
 
   demonstration.photos(drinkScene.assets).then(photos => {

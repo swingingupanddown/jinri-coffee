@@ -543,16 +543,18 @@ const CafePixels = (() => {
     const x = centerX - Math.floor(w / 2);
     ctx.imageSmoothingQuality = "high";
     const outfit = barista && (holding || reading) ? "holding" : pose;
-    const sprite = apron && apron(outfit, img, [x, top, w, h]);
+    const ratio = img.dataset?.originalWidth ? img.naturalWidth / Number(img.dataset.originalWidth) : 1;
+    const crop = [x * ratio, top * ratio, w * ratio, h * ratio];
+    const sprite = apron && apron(outfit, img, crop);
     const draw = () => sprite ? ctx.drawImage(sprite, 0, 0, width, height)
-      : ctx.drawImage(img, x, top, w, h, 0, 0, width, height);
+      : ctx.drawImage(img, ...crop, 0, 0, width, height);
     if (reading) {
       // Keep both shoulders from the book-holding body. Overlap the neck
       // under the lowered chin instead of splicing across the shirt.
       const neck = 102, chin = 109;
       const cut = Math.round(neck * h / 320);
       if (sprite) ctx.drawImage(sprite, 0, neck, 204, 320 - neck, 0, neck, width, height - neck);
-      else ctx.drawImage(img, x, top + cut, w, h - cut, 0, neck, width, height - neck);
+      else ctx.drawImage(img, crop[0], (top + cut) * ratio, crop[2], (h - cut) * ratio, 0, neck, width, height - neck);
       ctx.drawImage(sheets.walk, 0, 6 * 320, 204, chin, 0, 0, width, chin);
       orderBook(ctx, rest);
     } else if (greeting) wave(ctx, draw, rest);
@@ -781,20 +783,42 @@ const CafePixels = (() => {
     const { oval, box } = brush(ctx);
     const paper = cups[id].shape === "paper";
     oval("#33180e60", x + 3, bottom - Math.round(h * .14), Math.round(w * (paper ? .43 : .47)), Math.round(h * .17));
-    if (sheet?.naturalWidth) {
+    if (ready(sheet)) {
+      // The embedded and high-resolution editions share the same measured
+      // pottery. Only the source crop changes, never the rim or drink level.
+      const mx = sheet.naturalWidth / 1448, my = sheet.naturalHeight / 1086;
+      ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(sheet, sx, sy, sw, sh, left, top, w, h);
+      ctx.drawImage(sheet, sx * mx, sy * my, sw * mx, sh * my, left, top, w, h);
     } else {
       // Keep the cup usable while the local sheet is still decoding.
       const [dark,mid,light,shine] = cups[id].glaze;
-      oval(dark, x, bottom - lip, Math.round(w * .45), lip);
-      for (let j = v; j < bottom - lip; j++) {
-        const a = r - Math.floor(r * .22 * ((j - v) / h) ** 2);
-        box(mid, u - a, j, a * 2, 1);
-        box(light, u - a + 1, j, Math.round(a * 1.65), 1);
+      const foot = bottom - (paper ? lip : lip * 2);
+      if (!paper) {
+        oval(dark, u, foot, Math.round(w * .46), lip * 2);
+        oval(shine, u, foot - 2, Math.round(w * .46) - 1, lip * 2 - 1);
+        oval(mid, u, foot - 2, Math.round(w * .39), lip + 1);
+        const cx = u + r + 3, cy = v + Math.round(h * .31);
+        for (let j = 0; j < 4; j++) {
+          for (let i = 0; i <= 30; i++) {
+            const angle = (i / 30 - .5) * 4.3;
+            box([dark, mid, light, shine][j], cx + (r * .53 - j) * Math.cos(angle),
+              cy + (h * .21 - j) * Math.sin(angle), 2, 2);
+          }
+        }
       }
-      print(box, u, v + Math.round(h * .39), cups[id].motif, Math.max(1, Math.floor(h / 45)));
-      oval(shine, u, v, r + 2, lip + 2);
+      oval(dark, u, foot - lip, Math.round(r * .72), lip);
+      for (let j = v; j < foot - lip; j++) {
+        const t = (j - v) / (foot - lip - v);
+        const a = Math.round(r * (1.12 - (paper ? .23 * t : .42 * t ** 3)));
+        box(dark, u - a, j, a * 2 + 1, 1);
+        box(mid, u - a + 1, j, a * 1.86, 1);
+        box(light, u - a + 2, j, a * 1.45, 1);
+        box(shine, u - a * .78, j, Math.max(1, a * .12), 1);
+      }
+      print(box, u, v + Math.round(h * .34), cups[id].motif, Math.max(1, Math.floor(h / 28)));
+      oval(dark, u, v, r + 3, lip + 3);
+      oval(cream, u, v, r + 2, lip + 2);
       oval("#e5c69e", u, v, r, lip);
     }
     return { x: u, y: v, r, h: lip };
@@ -803,7 +827,7 @@ const CafePixels = (() => {
   function drawCup(ctx, id, iced = false, sheet) {
     ctx.clearRect(0, 0, 104, 76);
     if (iced) glass(ctx, { color: id }, 52, 65, .43);
-    else hotCup(ctx, sheet, id, 52, 71, 88, 67);
+    else hotCup(ctx, sheet, id, 52, 72, 96, 70);
   }
 
   // A cutaway glass for each entry on the little chalkboard.
@@ -2284,7 +2308,32 @@ const CafePixels = (() => {
       box(gloss ? "#fff7e7ce" : "#cee2de8c", x + f * r, y + s * lip, 1, edge);
       box(gloss ? "#fff9e9ba" : "#bdd5d49b", x + f * foot, bottom + s * footLip - 1, 1, edge);
     }
-    if (!fill) {
+    if (!fill && !machine) {
+      // Coloured glass gathers along the curved edges, leaving a clear
+      // window through the middle. A matching enamel seal sits below it.
+      for (let j = lip; j < tall - footLip; j++) {
+        const w = widthAt(y + j);
+        const v = y + j;
+        box(shine + "42", x - w + 2, v, 3, 1);
+        box(light + "46", x + w - 4, v, 3, 1);
+        if (j < tall * .38 || j > tall * .73) box("#fff8ddaf", x - w + 3, v, 1, 1);
+        if (j > tall * .68) box("#ffe6bb54", x + w - 4, v, 1, 1);
+      }
+      for (let u = 1 - r; u < r; u++) {
+        const v = y + Math.round(lip * Math.sqrt(1 - (u / r) ** 2));
+        box(mid + "aa", x + u, v + 2, 1, 1);
+        box(shine, x + u, v + 1, 1, 1);
+      }
+      const seal = y + Math.round(tall * .63);
+      const size = tall >= 42 ? 2 : 1;
+      print((_, u, v, w, h) => box(dark + "cb", u, v + 1, w, h), x, seal, cup.motif, size);
+      print(box, x, seal, cup.motif, size);
+      for (const side of [-1, 1]) {
+        const u = x + side * (widthAt(seal) - 6), v = seal - 9 * side;
+        box("#fff3cbe3", u - 1, v, 3, 1);
+        box("#fff3cbe3", u, v - 2, 1, 5);
+      }
+    } else if (!fill) {
       print(box, x, y + Math.round(tall * .49), cup.motif, 1);
     } else if (!small) {
       print((c,u,v,w,h) => {
